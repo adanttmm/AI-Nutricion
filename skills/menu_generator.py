@@ -199,14 +199,16 @@ NO incluyas una lista de compras ni resumen de ingredientes a comprar en este do
         refs = recipe_refs.menu_context()
         refs_block = f"\n\n{refs}" if refs else ""
 
-        # Fails soft to "" (unreachable endpoint, unexpected response shape,
-        # etc.) — the model then falls back to the season-only instruction in
-        # rule 9, same as before this existed.
+        # Forecast for the menu week's own dates (Open-Meteo, SMN fallback).
+        # Fails soft to "" — the model then falls back to the season-only
+        # climate rule in SYSTEM_PROMPT.
         weather_block = ""
-        forecast = weather_scraper.get_forecast()
-        formatted_forecast = weather_scraper.format_forecast_for_prompt(forecast)
+        formatted_forecast = weather_scraper.forecast_block_for_week(week_start)
         if formatted_forecast:
             weather_block = f"\n\n{formatted_forecast}"
+            print(f"  🌦️  Pronóstico incluido ({formatted_forecast.count(chr(10))} días)")
+        else:
+            print("  ⚠️  Sin pronóstico del clima para la semana del menú — se usa solo la temporada")
 
         user_message = (
             f"Genera el menú completo para la semana del {week_start.strftime('%d de %B de %Y')} (lunes a domingo).\n\n"

@@ -10,13 +10,14 @@ persons:
     weight_kg: 96
     goal: "pérdida de grasa"
     notes: "Plan de nutriólogo del 2016 (ganancia muscular) ya no aplica. Usar metas calculadas."
-    # Plan ajustado 2026-10-23 a 2,500 kcal (Dietas/20261023_ATM.pdf) — pendiente de aprobación del nutriólogo.
+    # Plan ajustado 2026-11-26 a 2,100 kcal por indicación médica (Dietas/20261126_ATM.pdf) — pendiente de aprobación del nutriólogo.
+    # Sin extra por gym/salsa: 2,100 kcal todos los días.
     target_overrides:
       goal: "pérdida de grasa"
-      calories: 2486.0
-      protein_g: 197.0
-      carbs_g: 281.0
-      fat_g: 65.0
+      calories: 2097.0
+      protein_g: 200.0
+      carbs_g: 204.0
+      fat_g: 54.0
   IOB:
     full_name: "Itzel"
     age: 37
