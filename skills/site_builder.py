@@ -186,7 +186,13 @@ class SiteBuilderSkill(BaseSkill):
             text = re.sub(r'\*(.+?)\*',     r'<em>\1</em>',         text)
             text = re.sub(r'`(.+?)`',       r'<code>\1</code>',     text)
             # Convert markdown links [text](url)
-            text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2" target="_blank">\1</a>', text)
+            # Only http(s)/mailto links — recipe text can come from the web.
+            text = re.sub(
+                r'\[([^\]]+)\]\(([^)]+)\)',
+                lambda m: (f'<a href="{m.group(2)}" target="_blank" rel="noopener noreferrer">{m.group(1)}</a>'
+                           if re.match(r'(https?://|mailto:)', m.group(2), re.I) else m.group(1)),
+                text,
+            )
             return text
 
         in_table = False
@@ -747,7 +753,14 @@ class SiteBuilderSkill(BaseSkill):
                 # The prep content may be on the same line (inline) or on following lines
                 # Strip the numbered prefix and the *🏪 Prep ... * italic tag
                 inline = re.sub(r'^\d+\.\s+', '', stripped)
-                inline = re.sub(r'^\*🏪[^*]*\*\.?\s*', '', inline).strip()
+                tag = re.match(r'^\*🏪([^*]*)\*\.?\s*', inline)
+                inline = inline[tag.end():].strip() if tag else inline
+                # The step itself may sit inside the italic tag:
+                # "*🏪 Prep fin de semana — asa jitomate… Guarda refrigerado.*"
+                if tag and not inline:
+                    inside = tag.group(1).split('—', 1)[-1].strip()
+                    if inside and not inside.lower().startswith('hecho el domingo'):
+                        inline = inside
 
                 step_lines = [inline] if inline else []
                 j = i + 1
@@ -762,6 +775,7 @@ class SiteBuilderSkill(BaseSkill):
                     if ns and not re.match(r'^\*🏪', ns):
                         step_lines.append(ns)
                     j += 1
+                text = ''
                 if step_lines:
                     text = re.sub(r'\*\*(.+?)\*\*', r'\1', ' '.join(step_lines))
                     text = re.sub(r'\*(.+?)\*', r'\1', text)

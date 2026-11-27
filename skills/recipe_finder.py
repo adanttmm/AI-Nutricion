@@ -92,6 +92,15 @@ FORMATO de cada tarjeta, sin otras secciones:
         if missing:
             print(f"  ⚠️  Sin tarjeta para: {', '.join(missing)}")
 
+        # Web-sourced dishes get their source link from code (verified URL), never from the model.
+        week = date.fromisoformat(m.group(1)) if m else None
+        for i, n in enumerate(names, 1):
+            line = recipe_scout.source_line(dishes[n], week) if week else ""
+            if line and i in cards:
+                body = "\n".join(l for l in cards[i].split("\n") if not l.startswith("📌 Basado en"))
+                head, sep, rest = body.partition("\n")
+                cards[i] = f"{head}\n{line}{sep}{rest}" if head.startswith("**Tiempo") else f"{line}\n{body}"
+
         out = []
         for day_title, slots in days:
             out.append(f"# 🗓️ {day_title}\n")
