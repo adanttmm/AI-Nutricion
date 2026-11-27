@@ -101,7 +101,7 @@ class NutritionCharts:
         ]
         colors = [self.COLORS["protein"], self.COLORS["carbs"], self.COLORS["fat"]]
 
-        wedges, texts, autotexts = ax1.pie(
+        _, _, autotexts = ax1.pie(
             sizes, labels=labels, colors=colors, autopct="%1.0f%%",
             pctdistance=0.75,
             wedgeprops={"width": 0.5, "edgecolor": "white", "linewidth": 2},

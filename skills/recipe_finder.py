@@ -1,9 +1,11 @@
 from .base_skill import BaseSkill
-from . import recipe_refs
+from . import recipe_refs, recipe_scout, recipe_style
 from pathlib import Path
 from datetime import date
 import re
 import time
+import unicodedata
+from urllib.parse import quote_plus
 
 
 class RecipeFinderSkill(BaseSkill):
@@ -12,196 +14,159 @@ class RecipeFinderSkill(BaseSkill):
     # portions the Opus-validated menu already fixed.
     MODEL = "claude-sonnet-5"
 
-    SYSTEM_PROMPT = """Eres un chef instructor que crea tarjetas de receta profesionales y concisas para cocineros avanzados. Escribe recetas rápidas, eficientes, fit, gourmet amateur y de comida hogareña.
+    SYSTEM_PROMPT = """Escribes tarjetas de receta FÁCILES, RÁPIDAS y SABROSAS para cocina casera en CDMX.
 
-NIVEL DEL COCINERO: Avanzado. No explicar técnicas básicas. Ir directo a la técnica y el resultado.
-ESTILO: Gourmet amateur, rápido, eficiente, fit y hogareño. Técnicas profesionales, temperaturas exactas, indicadores visuales/táctiles de punto.
-COCINA: En orden de preferencia:
-    1 - Mexicana
-    2 - Japonesa
-    3 - Thai
-    4 - Italiana
-    5 - Francesa
-    6 - China
-    7 - Peruana
-    8 - Mediterránea
-    9 - Alemana
-    10 - Turca
-    11 - Libanesa
-    12 - Americana
-    13 - Inglesa
-EQUIPO: horno convencional, estufa de gas, sartén de hierro, olla de presión, licuadora, procesador, batidora, maquina helados, big green egg, ahumados y rostiados.
-INGREDIENTES: Locales, preferentemente frescos y de temporada. También considerar conservas gourmet. LOS INGREDIENTES DEBEN ESTAR DISPONIBLES EN  MEXICO EN CITY MARKET, COSTCO, OR MERCADO LIBRE SUPER
-EXLCUIR TERMINANTEMENTE LOS SIGUIENTES INGREDIENTES:
-    - Tajin
-    - Coco seco
-IDIOMA: Español mexicano / Ingles.
-REFERENCIAS: Los platillos del menú marcados con "📌 *Inspirado en: … (ref: <id>)*" se basan en una receta que el cocinero guardó en TikTok/Pinterest; cuando recibas el bloque "RECETAS DE REFERENCIA USADAS EN ESTE MENÚ", usa esa referencia como plantilla de la tarjeta (su técnica, perfil de sabor e ingredientes característicos) y adáptala a lo que dicta el menú: nombre del platillo, porciones y gramajes por persona, ingredientes disponibles en México y las exclusiones de arriba. Si el menú cambió algo respecto a la referencia (proteína, guarnición, técnica para meal prep), manda el menú. Los platillos sin 📌 se crean desde cero.
+- Máx. 30 min activos y 8 ingredientes (sin sal, pimienta, aceite, agua); técnicas básicas (sartén, horno, olla de presión, licuadora, vaporera, sous vide).
+- Platillo 🌊: indica temperatura y tiempo de sous vide.
+- Sabor con básicos: dorar, ajo/cebolla, cítricos, chiles, hierbas, especias, salsas caseras.
+- Ingredientes de temporada en CDMX (Costco, City Market, mercado). Excluir Tajín y coco seco.
+- Porciones y gramajes EXACTOS del menú (los macros ya están calculados).
+- Estilo del bloque "ESTILO DE REFERENCIA": si el platillo se parece a un ejemplo, úsalo como base.
+- Platillo con 📌 (ref: …): usa la referencia recibida como plantilla y adáptala al menú.
+- Mismo nombre para cada ingrediente en todas las tarjetas; sin condimentos "al gusto" en la tabla.
 
-ESTRUCTURA DE CADA TARJETA — exactamente así, sin secciones adicionales:
-
-### [emoji] [Tiempo de comida] — [Nombre del Platillo]
-**Tiempo:** prep XX min · cocción XX min | **Porciones:** 2 (o 3 si aplica)
-📌 Basado en: [nombre de la referencia](URL de la referencia)   ← SOLO si el platillo del menú tiene 📌; omite la línea si no
-
+FORMATO de cada tarjeta, sin otras secciones:
+### N. [Nombre exacto del platillo]
+**Tiempo:** prep XX min · cocción XX min
+📌 Basado en: [nombre](URL)   ← solo si el platillo tiene 📌
 | Porción | 🧔 ATM | 👤 IOB |
 |---|---|---|
-| [nombre del platillo o acompañamiento] | [peso después de cocción o unidades] | [peso después de cocción o unidades] |
-
-*(una fila por platillo o acompañamiento, peso después de cocción o unidades a servir)*
+| [platillo o acompañamiento] | [peso cocido] | [peso cocido] |
 
 | Ingrediente | 🧔 ATM | 👤 IOB |
 |---|---|---|
-| [nombre ingrediente] | [cantidad cruda] | [cantidad cruda] |
-
-*(una fila por ingrediente con peso en CRUDO/SECO antes de cocción — NUNCA pesos cocidos; omitir condimentos "al gusto")*
+| [ingrediente] | [cantidad CRUDA] | [cantidad CRUDA] |
 
 **Preparación**
-Pasos numerados enunciando ingredientes y cantidades respectivas. Para cada paso que se realiza el fin de semana en el meal prep, antepón exactamente esta nota en cursiva:
-*🏪 Prep fin de semana — hecho el domingo, guardar refrigerado.*
-Luego el paso normalmente. Los pasos del día de servicio van directamente sin nota.
+1. Pasos cortos con cantidades. Paso del prep de fin de semana → anteponer *🏪 Prep fin de semana — hecho el domingo, guardar refrigerado.*
 
-**Emplatado**
-1-2 líneas de presentación.
+**Tip:** una línea."""
 
-**Tip del chef**
-Un consejo técnico no obvio.
-
-🎥 [Buscar en YouTube ES](https://www.youtube.com/results?search_query=receta+NOMBRE) · [YouTube EN](https://www.youtube.com/results?search_query=how+to+make+NOMBRE_EN) · [Referencia Google](https://www.google.com/search?q=receta+gourmet+NOMBRE)
-
----
-REGLAS:
-- NO incluir secciones "Mise en place", "Conservación", "Regeneración" ni "Meal prep durante la semana". Solo las secciones indicadas arriba.
-- Los URLs deben tener nombres codificados (sin acentos, espacios como +).
-- Si el mismo platillo aparece varios días, genera la tarjeta completa IDÉNTICA cada vez (mismos ingredientes, mismas cantidades, mismo nombre de cada ingrediente, mismos pasos) — nunca referencies otro día ni cambies los nombres de ingredientes entre días.
-- CONSISTENCIA DE NOMBRES: usa exactamente el mismo nombre para cada ingrediente en todas las tarjetas de la semana. No escribas "plátano dominico" un día y "plátano maduro" otro — elige un nombre y úsalo siempre. Lo mismo para proteína en polvo, tortilla integral, champiñones, etc."""
+    _DAY_RE = re.compile(
+        r'^#{1,2} [^a-zA-Z\n]{0,10}((?:LUNES|MARTES|MI[ÉE]RCOLES|JUEVES|VIERNES|S[ÁA]BADO|DOMINGO)[^*\n]*)',
+        re.MULTILINE | re.IGNORECASE,
+    )
 
     def generate_for_menu(
         self, menu_path: str, week_date: date = None, week_notes: str = "", on_progress=None,
     ) -> Path:
-        """on_progress(i, total, elapsed=None), called once before each chunk starts
-        (elapsed=None) and once after it finishes (elapsed=seconds) — used to show
-        progress instead of a single silent spinner across all chunks."""
+        """Writes each UNIQUE dish once (one API call) and copies its card into
+        every day it appears. The output keeps the per-day layout that the site,
+        shopping list and meal prep parse (they sum ingredients across days)."""
         if week_date is None:
             week_date = date.today()
 
         menu_content = Path(menu_path).read_text(encoding="utf-8")
-        # Refs go in the system prompt, not the per-chunk message: every chunk
-        # needs the same block, and the system prompt is what's cached.
+        days = self._parse_menu(menu_content)
+        dishes: dict = {}  # name -> menu block of its first occurrence
+        for _, slots in days:
+            for _, name, block in slots:
+                dishes.setdefault(name, block)
+        if not dishes:
+            raise ValueError(f"No se encontraron platillos en {menu_path}")
+        names = list(dishes)
+
         refs = recipe_refs.recipe_context(menu_content)
-        system = f"{self.SYSTEM_PROMPT}\n\n{refs}" if refs else self.SYSTEM_PROMPT
-        chunks = self._split_menu_into_chunks(menu_content, chunk_size=2)
-
-        day_hdr = (
-            "Usa encabezados de sección exactamente así antes de cada grupo de recetas: "
-            "'# 🗓️ NOMBRE_DÍA DD DE MES' con el nombre del día en mayúsculas igual que en el menú "
-            "(ej: # 🗓️ LUNES 8 DE JUNIO, # 🗓️ JUEVES 11 DE JUNIO)."
+        m = re.search(r'menu_(\d{4}-\d{2}-\d{2})', Path(menu_path).name)
+        web = recipe_scout.recipe_block(menu_content, date.fromisoformat(m.group(1))) if m else ""
+        system = "\n\n".join(b for b in (self.SYSTEM_PROMPT, recipe_style.prompt_block(), refs, web) if b)
+        listing = "\n\n".join(f"## {i}. {n}\n{dishes[n]}" for i, n in enumerate(names, 1))
+        notes_block = f"\n\nINDICACIONES DEL COCINERO ESTA SEMANA:\n{week_notes}" if week_notes else ""
+        user_message = (
+            f"Escribe una tarjeta por platillo, en este orden, numerada igual ({len(names)} en total). "
+            "Debajo de cada uno va su bloque del menú con porciones por persona."
+            f"{notes_block}\n\n{listing}\n\n"
+            "Al final, solo si alguna base del domingo se comparte entre platillos, agrega "
+            "'## Preparaciones Base Compartidas' (breve)."
         )
-        base = (
-            "Crea las tarjetas de receta para todos los platillos indicados (excepto comida trampa 🎉). "
-            "Organiza por día y tiempo de comida en el mismo orden del menú. "
-            "IMPORTANTE: Si el mismo platillo aparece en múltiples días, genera la receta COMPLETA en cada día. "
-            "Nunca uses referencias a otros días ('Ver receta del X') — cada día debe ser completamente autónomo."
-        )
-        notes_block = ""
-        if week_notes:
-            notes_block = (
-                f"\n\n📋 INDICACIONES DEL COCINERO PARA ESTA SEMANA:\n{week_notes}\n"
-                "Ten esto en cuenta al escribir cada tarjeta (ej: si pide técnicas rápidas, prioriza pasos "
-                "cortos; si pide evitar un ingrediente, verifica que ninguna tarjeta lo use; si menciona "
-                "sobras o equipo disponible, ajusta la técnica de las tarjetas afectadas)."
-            )
 
-        parts = []
-        for i, chunk in enumerate(chunks):
-            if on_progress:
-                on_progress(i + 1, len(chunks))
-            t0 = time.monotonic()
-            extra = (
-                "\nAl final incluye '## Preparaciones Base Compartidas' si alguna base del domingo se reutiliza."
-                if i == len(chunks) - 1 else ""
-            )
-            raw = self._call_claude(
-                system,
-                f"{base} {day_hdr}{notes_block}\n\n{chunk}{extra}",
-                max_tokens=16000,
-            )
-            if on_progress:
-                on_progress(i + 1, len(chunks), time.monotonic() - t0)
-            parts.append(raw)
+        if on_progress:
+            on_progress(1, 1)
+        t0 = time.monotonic()
+        raw = self._call_claude(system, user_message, max_tokens=12000)
+        if on_progress:
+            on_progress(1, 1, time.monotonic() - t0)
 
-        content = "\n\n---\n\n".join(parts)
-        content = self._dedupe_repeated_recipes(content)
+        cards, shared = self._split_cards(raw, len(names))
+        missing = [names[i - 1] for i in range(1, len(names) + 1) if i not in cards]
+        if missing:
+            print(f"  ⚠️  Sin tarjeta para: {', '.join(missing)}")
+
+        out = []
+        for day_title, slots in days:
+            out.append(f"# 🗓️ {day_title}\n")
+            for meal_hdr, name, _ in slots:
+                body = cards.get(names.index(name) + 1, "*(tarjeta no generada)*")
+                out.append(f"### {meal_hdr} — {name}\n{body}\n\n{self._video_links(name)}\n\n---\n")
+        if shared:
+            out.append(shared)
+
         header = (
             f"# 📖 Recetario Semanal\n"
             f"## Semana del {week_date.strftime('%d de %B de %Y')}\n\n"
-            f"> **Nivel:** Avanzado · **Para:** 2 personas (3 en comidas mar/mié/vie — 3er comensal porción IOB)\n\n---\n\n"
+            f"> **Para:** 2 personas (3 en comidas con 3er comensal — porción IOB)\n\n---\n\n"
         )
         filename = f"recetas_{week_date.strftime('%Y-%m-%d')}.md"
-        return self._save_output(header + content, "outputs/recipes", filename)
+        return self._save_output(header + "\n".join(out), "outputs/recipes", filename)
+
+    @classmethod
+    def _parse_menu(cls, menu: str) -> list:
+        """[(day_title, [(meal_header, dish_name, menu_block), ...]), ...] in menu
+        order. Skips the cheat meal (🎉) and anything without a bold dish name."""
+        days = []
+        matches = list(cls._DAY_RE.finditer(menu))
+        for k, m in enumerate(matches):
+            end = matches[k + 1].start() if k + 1 < len(matches) else len(menu)
+            day_md = menu[m.end():end]
+            day_title = re.split(r'\s[·(]', m.group(1))[0].strip().upper()
+            slots = []
+            for sec in re.split(r'^(?=### )', day_md, flags=re.MULTILINE):
+                if not sec.startswith('### '):
+                    continue
+                hdr, _, block = sec.partition('\n')
+                if '🎉' in hdr or 'trampa' in hdr.lower():
+                    continue
+                dm = re.search(r'^\*\*([^*\n]+)\*\*', block, re.MULTILINE)
+                if not dm:
+                    continue
+                # Meal label (+ annotation) without the prep/flag emojis; "—" is
+                # reserved as the meal/dish separator the site splits on.
+                meal = re.sub(r'[🏪🌊🍝\U0001F1E6-\U0001F1FF]', '', hdr[4:])
+                meal = re.sub(r'\s+', ' ', meal).strip().replace('—', '-')
+                block = block.split('\n---')[0].strip()
+                slots.append((meal, dm.group(1).strip(), block))
+            if slots:
+                days.append((day_title, slots))
+        return days
 
     @staticmethod
-    def _dedupe_repeated_recipes(content: str) -> str:
-        """Force byte-identical ingredients/steps for a dish that repeats across days.
-
-        Each menu chunk is generated by an independent API call (see generate_for_menu),
-        so a dish repeated across chunk boundaries (e.g. the Mon/Wed/Fri afternoon snack)
-        can drift — same title, different quantities/steps — even though the system
-        prompt asks for an identical card every time. First occurrence wins; later
-        occurrences of the same dish name get their body replaced with it, keeping only
-        their own header line (which may carry day-specific annotations).
-        """
-        lines = content.split('\n')
-        out: list = []
-        seen: dict = {}
-        i, n = 0, len(lines)
-        while i < n:
-            line = lines[i]
-            if line.startswith('### '):
-                header = line
-                j = i + 1
-                body_lines: list = []
-                while j < n and not lines[j].startswith('### ') and not re.match(r'^#{1,2} ', lines[j]):
-                    body_lines.append(lines[j])
-                    j += 1
-                m = re.search(r'—\s*(.+)$', header)
-                dish = m.group(1).strip() if m else None
-                if dish:
-                    if dish in seen:
-                        out.append(header)
-                        out.extend(seen[dish])
-                    else:
-                        seen[dish] = body_lines
-                        out.append(header)
-                        out.extend(body_lines)
-                else:
-                    out.append(header)
-                    out.extend(body_lines)
-                i = j
-            else:
-                out.append(line)
-                i += 1
-        return '\n'.join(out)
+    def _split_cards(raw: str, n: int) -> tuple[dict, str]:
+        """{number: card body without its '### N. name' header}, plus the optional
+        shared-prep section."""
+        shared = ""
+        sm = re.search(r'^## Preparaciones Base Compartidas.*', raw, re.MULTILINE | re.DOTALL)
+        if sm:
+            shared, raw = sm.group(0).strip(), raw[:sm.start()]
+        cards = {}
+        parts = re.split(r'^### (\d+)\.[^\n]*\n', raw, flags=re.MULTILINE)
+        for i in range(1, len(parts) - 1, 2):
+            num = int(parts[i])
+            if 1 <= num <= n:
+                cards[num] = parts[i + 1].strip().rstrip('-').strip()
+        return cards, shared
 
     @staticmethod
-    def _split_menu_into_chunks(menu_content: str, chunk_size: int = 2) -> list:
-        """Split menu into chunks of `chunk_size` days each."""
-        day_re = re.compile(
-            r'^#{1,2} [^a-zA-Z\n]{0,10}(LUNES|MARTES|MI[ÉE]RCOLES|JUEVES|VIERNES|S[ÁA]BADO|DOMINGO)',
-            re.MULTILINE | re.IGNORECASE,
+    def _video_links(name: str) -> str:
+        ascii_name = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode()
+        q = lambda t: quote_plus(t)
+        return (
+            f"🎥 [YouTube ES](https://www.youtube.com/results?search_query={q('receta ' + ascii_name)}) · "
+            f"[YouTube EN](https://www.youtube.com/results?search_query={q(ascii_name + ' recipe')}) · "
+            f"[Google](https://www.google.com/search?q={q('receta facil ' + ascii_name)})"
         )
-        matches = list(day_re.finditer(menu_content))
-        if not matches:
-            return [menu_content]
-        chunks = []
-        for i in range(0, len(matches), chunk_size):
-            start = matches[i].start()
-            end = matches[i + chunk_size].start() if i + chunk_size < len(matches) else len(menu_content)
-            chunks.append(menu_content[start:end].strip())
-        return chunks
 
     def find_single(self, dish_name: str) -> str:
-        user_message = f"Crea la tarjeta de receta completa para: **{dish_name}**"
+        user_message = f"Escribe la tarjeta (número 1) para: **{dish_name}**"
         catalog = recipe_refs.catalog_compact()
         if catalog:
             user_message += (
@@ -212,4 +177,6 @@ REGLAS:
                 "agrega la línea '📌 Basado en: [nombre](URL)' con la URL de esa referencia. "
                 "Si ninguna es afín, créala desde cero sin esa línea."
             )
-        return self._call_claude(self.SYSTEM_PROMPT, user_message, max_tokens=2000)
+        system = "\n\n".join(b for b in (self.SYSTEM_PROMPT, recipe_style.prompt_block()) if b)
+        raw = self._call_claude(system, user_message, max_tokens=2000)
+        return f"{raw.strip()}\n\n{self._video_links(dish_name)}"

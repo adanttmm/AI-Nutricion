@@ -202,47 +202,6 @@ class DailyLog:
             )
         self.conn.commit()
 
-    def get_nutrition_by_day(self, start_date: date = None, end_date: date = None, person: str = None) -> list:
-        """Planned (menu-derived) nutrition, one row per meal. Filterable by date range/person."""
-        query = "SELECT date, person, meal_type, name, calories, protein_g, carbs_g, fat_g FROM meals WHERE source = 'planned'"
-        params: list = []
-        if start_date:
-            query += " AND date >= ?"
-            params.append(start_date.isoformat() if hasattr(start_date, 'isoformat') else start_date)
-        if end_date:
-            query += " AND date <= ?"
-            params.append(end_date.isoformat() if hasattr(end_date, 'isoformat') else end_date)
-        if person:
-            query += " AND person = ?"
-            params.append(person.upper())
-        query += " ORDER BY date, person, meal_type"
-        rows = self.conn.execute(query, params).fetchall()
-        return [
-            {"date": r[0], "person": r[1], "meal_type": r[2], "name": r[3],
-             "calories": r[4], "protein_g": r[5], "carbs_g": r[6], "fat_g": r[7]}
-            for r in rows
-        ]
-
-    def get_ingredients_by_day(self, log_date: date = None, person: str = None) -> list:
-        """Ingredient quantities per day, optionally filtered to a single date and/or person."""
-        query = "SELECT date, person, meal_type, ingredient_name, quantity_g FROM daily_ingredients"
-        conditions = []
-        params: list = []
-        if log_date:
-            conditions.append("date = ?")
-            params.append(log_date.isoformat() if hasattr(log_date, 'isoformat') else log_date)
-        if person:
-            conditions.append("person = ?")
-            params.append(person.upper())
-        if conditions:
-            query += " WHERE " + " AND ".join(conditions)
-        query += " ORDER BY date, person, meal_type, ingredient_name"
-        rows = self.conn.execute(query, params).fetchall()
-        return [
-            {"date": r[0], "person": r[1], "meal_type": r[2], "ingredient_name": r[3], "quantity_g": r[4]}
-            for r in rows
-        ]
-
     def set_daily_goal(
         self,
         calories: float,
@@ -341,24 +300,6 @@ class DailyLog:
             (recipe, week, person.upper(), stars, tag or ""),
         )
         self.conn.commit()
-
-    def get_ratings(self, person: str = None, min_stars: int = None) -> list:
-        """Return all dish ratings, optionally filtered."""
-        query = "SELECT recipe, week, person, stars, tag FROM dish_ratings"
-        params = []
-        conditions = []
-        if person:
-            conditions.append("person = ?")
-            params.append(person.upper())
-        if min_stars is not None:
-            conditions.append("stars >= ?")
-            params.append(min_stars)
-        if conditions:
-            query += " WHERE " + " AND ".join(conditions)
-        query += " ORDER BY week DESC, recipe"
-        rows = self.conn.execute(query, params).fetchall()
-        return [{"recipe": r[0], "week": r[1], "person": r[2], "stars": r[3], "tag": r[4]}
-                for r in rows]
 
     def get_weight_history(self, limit: int = 60, person: str = 'ATM') -> list:
         # Union manual peso logs + body_composition records (historical scale imports,

@@ -29,6 +29,10 @@ DEFAULT_BUDGET = {"per_run_usd": 15.0, "per_day_usd": 25.0}
 OVERRIDE_ENV = "NUTRI_SIN_LIMITE"
 
 
+# Server-side web search: $10 per 1,000 searches, on top of tokens.
+WEB_SEARCH_USD = 0.01
+
+
 class BudgetExceeded(RuntimeError):
     pass
 
@@ -42,6 +46,7 @@ class _Record:
     cache_read:     int
     ts:             float = field(default_factory=time.time)
     model:          str = _DEFAULT_MODEL
+    web_searches:   int = 0
 
     @property
     def cost_usd(self) -> float:
@@ -53,7 +58,7 @@ class _Record:
             + self.output_tokens  * p_out
             + self.cache_creation * p_cw
             + self.cache_read     * p_cr
-        ) / 1_000_000
+        ) / 1_000_000 + self.web_searches * WEB_SEARCH_USD
 
 
 _records: List[_Record] = []
@@ -69,6 +74,7 @@ def record(skill: str, usage, model: str = _DEFAULT_MODEL) -> None:
         cache_creation = getattr(usage, "cache_creation_input_tokens", 0) or 0,
         cache_read     = getattr(usage, "cache_read_input_tokens", 0) or 0,
         model          = model,
+        web_searches   = getattr(getattr(usage, "server_tool_use", None), "web_search_requests", 0) or 0,
     )
     _records.append(r)
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)

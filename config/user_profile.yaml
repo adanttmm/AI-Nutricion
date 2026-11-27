@@ -56,11 +56,10 @@ cooking:
     - horno convencional
     - estufa de gas
     - sartén de hierro
+    - sous vide / circulador de inmersión
     - olla de presión
     - licuadora
     - procesador de alimentos
-  equipment_not_available:
-    - sous vide / circulador de inmersión
 
 activity:
   wake_time: "07:00"

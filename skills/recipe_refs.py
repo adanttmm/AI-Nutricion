@@ -82,29 +82,15 @@ def known_ids(catalog: dict) -> set:
 
 class RecipeRefsSkill(BaseSkill):
 
-    SYSTEM_PROMPT = """Clasificas publicaciones guardadas (TikTok / Pinterest) de un cocinero gourmet amateur en México para construir su catálogo de recetas de referencia.
+    SYSTEM_PROMPT = """Clasificas publicaciones guardadas (TikTok/Pinterest) para el catálogo de recetas de referencia de un cocinero en México.
 
-Para cada publicación recibes: ID, fuente, el texto disponible (caption/alt, a menudo truncado, con hashtags o en inglés) y, cuando existe, la miniatura.
+- Recibes ID, fuente, texto (caption/alt, puede venir truncado o en inglés) y a veces la miniatura.
+- Es receta: platillo cocinable, salsa, base, postre, bebida o técnica aplicada. No es receta: decoración, frases, lugares, productos, memes.
+- Texto ambiguo → usa la miniatura; si aún no se identifica, es_receta=false, motivo "no identificable".
 
-Decide si es una RECETA o platillo cocinable (incluye salsas, bases, postres, bebidas, técnicas de cocina aplicadas a un platillo). Decoración, frases, lugares, restaurantes sin receta, productos, memes → NO es receta.
-
-Responde ÚNICAMENTE con un arreglo JSON (sin texto antes ni después, sin ```), un objeto por publicación, en el mismo orden:
-[
-  {
-    "id": "<ID tal cual>",
-    "es_receta": true,
-    "platillo": "Nombre descriptivo en español del platillo (no copies hashtags)",
-    "cocina": "Mexicana|Japonesa|Thai|Italiana|Francesa|China|Peruana|Mediterránea|Alemana|Turca|Libanesa|Americana|Inglesa|Coreana|India|Otra",
-    "tipo": "desayuno|colación|comida|cena|postre|bebida|salsa/base",
-    "proteina": "proteína principal o 'vegetal'",
-    "tecnica": "técnica principal (ej. sellado + glaseado al horno)",
-    "ingredientes_clave": ["3 a 6 ingredientes que definen el platillo"],
-    "perfil": "perfil de sabor en ≤8 palabras"
-  },
-  {"id": "<ID>", "es_receta": false, "motivo": "≤6 palabras"}
-]
-
-Si el texto es ambiguo, usa la miniatura. Si aun así no puedes identificar el platillo con confianza razonable, marca es_receta=false con motivo "no identificable"."""
+Responde SOLO un arreglo JSON, mismo orden:
+[{"id": "<ID>", "es_receta": true, "platillo": "nombre en español", "cocina": "Mexicana|Japonesa|Thai|Italiana|Francesa|China|Peruana|Mediterránea|Alemana|Turca|Libanesa|Americana|Inglesa|Coreana|India|Otra", "tipo": "desayuno|colación|comida|cena|postre|bebida|salsa/base", "proteina": "principal o 'vegetal'", "tecnica": "técnica principal", "ingredientes_clave": ["3–6"], "perfil": "≤8 palabras"},
+ {"id": "<ID>", "es_receta": false, "motivo": "≤6 palabras"}]"""
 
     def classify(self, items: list[dict]) -> list[dict]:
         content: list = []
@@ -247,7 +233,7 @@ def menu_context(catalog: dict | None = None) -> str:
         return ""
     recetas.sort(key=lambda r: (r.get("ultimo_uso") or "", r["id"]))
     return (
-        "RECETAS DE REFERENCIA DEL COCINERO (guardadas por él en TikTok/Pinterest — ver regla 11):\n"
+        "RECETAS DE REFERENCIA DEL COCINERO (guardadas en TikTok/Pinterest):\n"
         + "\n".join(_entry_line(r) for r in recetas)
     )
 

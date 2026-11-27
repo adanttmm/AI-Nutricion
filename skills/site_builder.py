@@ -331,9 +331,8 @@ class SiteBuilderSkill(BaseSkill):
     @staticmethod
     def _parse_day_meals(day_md: str) -> list:
         """Parse one day's menu markdown section into per-meal entries: dish name,
-        ATM/IOB macros, and each ingredient's ATM/IOB gram quantity — the same
-        table format _parse_menu_ingredient_totals sums across the whole week,
-        but kept here as individual per-meal rows for DB persistence."""
+        ATM/IOB macros, and each ingredient's ATM/IOB gram quantity, as per-meal
+        rows for DB persistence."""
         def _g(text: str):
             m = re.search(r'(\d+(?:\.\d+)?)\s*g\b', text)
             return float(m.group(1)) if m else None
@@ -443,7 +442,6 @@ class SiteBuilderSkill(BaseSkill):
     def _build_all_weeks_history(self) -> list:
         """Load every menu_*.md and return flat list of {week_key, days[]} for the JS history chart."""
         _DOW = ['LUNES','MARTES','MIERCOLES','JUEVES','VIERNES','SABADO','DOMINGO']
-        _DOW_ALT = ['LUNES','MARTES','MIÉRCOLES','JUEVES','VIERNES','SÁBADO','DOMINGO']
         weeks = []
         for f in sorted(Path("outputs/menus").glob("menu_*.md")):
             m = re.search(r'menu_(\d{4}-\d{2}-\d{2})\.md', f.name)
@@ -778,55 +776,6 @@ class SiteBuilderSkill(BaseSkill):
                 continue
             i += 1
         return blocks
-
-    @staticmethod
-    def _parse_menu_ingredient_totals(menu_md: str) -> dict:
-        """Sum ingredient gram quantities across all meals in the menu markdown."""
-        totals: dict = {}
-        in_ingr_table = False
-        for line in menu_md.split('\n'):
-            s = line.strip()
-            if not s.startswith('|'):
-                in_ingr_table = False
-                continue
-            cells = [c.strip() for c in s.strip('|').split('|')]
-            if all(re.match(r'^[-:]+$', c) for c in cells if c.strip()):
-                continue
-            if len(cells) >= 2 and ('ATM' in cells[1] or '🧔' in cells[1]):
-                in_ingr_table = True
-                continue
-            if not in_ingr_table or len(cells) < 2:
-                continue
-            name_raw = cells[0]
-            if 'kcal' in name_raw.lower():
-                continue
-            name = re.sub(r'\*\*', '', name_raw).strip()
-            if not name or name in ('', '—', '-'):
-                continue
-            atm_raw = cells[1] if len(cells) > 1 else ''
-            iob_raw = cells[2] if len(cells) > 2 else ''
-
-            def _g(text: str):
-                m = re.search(r'\((\d+(?:\.\d+)?)\s*g\)', text)
-                if m:
-                    return float(m.group(1))
-                m = re.search(r'^(\d+(?:\.\d+)?)\s*g(?:\b|$)', text.strip())
-                if m:
-                    return float(m.group(1))
-                return None
-
-            atm_g = _g(atm_raw)
-            iob_g = _g(iob_raw)
-            if atm_g is None and iob_g is None:
-                continue
-            key = name.lower().strip()
-            if key not in totals:
-                totals[key] = {'name': name, 'atm_g': 0.0, 'iob_g': 0.0}
-            if atm_g:
-                totals[key]['atm_g'] += atm_g
-            if iob_g:
-                totals[key]['iob_g'] += iob_g
-        return {k: v for k, v in totals.items() if v['atm_g'] > 0 or v['iob_g'] > 0}
 
     @staticmethod
     @staticmethod
@@ -1184,8 +1133,8 @@ class SiteBuilderSkill(BaseSkill):
                 dish = re.sub(r'^[^\w]+', '', block['meal'].split('—')[-1].strip()) if '—' in block['meal'] else ''
                 ctx = f'<span style="font-size:.7rem;color:#718096;display:block;margin-bottom:.2rem">{h.escape(dish)}</span>' if dish else ''
                 out.append(
-                    f'<div style="margin-bottom:.5rem;padding:.55rem .75rem;'
-                    f'background:var(--sage-20);border-radius:.4rem;font-size:.82rem;line-height:1.55">'
+                    '<div style="margin-bottom:.5rem;padding:.55rem .75rem;'
+                    'background:var(--sage-20);border-radius:.4rem;font-size:.82rem;line-height:1.55">'
                     + ctx +
                     h.escape(block['text']) +
                     '</div>'
@@ -1333,10 +1282,6 @@ class SiteBuilderSkill(BaseSkill):
             return ''
         body_html = SiteBuilderSkill._md_to_html(section_md)
         return f'<div class="shop-surplus-box">{body_html}</div>'
-
-    @staticmethod
-    def _js(text: str) -> str:
-        return text.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
 
     _HTML = """<!DOCTYPE html>
 <html lang="es">

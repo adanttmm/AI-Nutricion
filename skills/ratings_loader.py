@@ -58,24 +58,6 @@ class RatingsLoader:
 
         return new_count
 
-    def backfill_db(self) -> int:
-        """Write all ratings already in ratings_history.json into the DB. Safe to run multiple times."""
-        from tracker.daily_log import DailyLog
-        log = DailyLog()
-        count = 0
-        for title, data in self._history.get("dishes", {}).items():
-            for week_entry in data.get("ratings", []):
-                week = week_entry.get("week", "")
-                for pk in PERSONS:
-                    pr = week_entry.get(pk) or {}
-                    stars = int(pr.get("stars") or 0) or None
-                    tag = str(pr.get("tag") or "")
-                    if stars or tag:
-                        log.log_rating(title, week, pk, stars=stars, tag=tag)
-                        count += 1
-        log.close()
-        return count
-
     def _import_weights(self, path: Path):
         """Import per-person weight entries from JSON into SQLite body_metrics."""
         try:

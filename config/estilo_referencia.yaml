@@ -1,0 +1,59 @@
+# Estilo de referencia para menús y recetas, resumido de "Dishing It Out" (Tim)
+# — docs/dishingitout.pdf. Solo la idea de cada platillo (técnica + perfil de
+# sabor) y una pista de cómo adaptarlo; el agente ajusta CUALQUIERA a las metas
+# de macros (porciones, sustituciones, técnica). Recetas completas: el libro.
+# Lo leen skills/recipe_style.py → menu_generator (elegir platillos) y
+# recipe_finder (escribir tarjetas).
+fuente: "Dishing It Out — Tim (docs/dishingitout.pdf)"
+
+principios:
+  - "Comida casera accesible pero con antojo: platillos que dan ganas aunque sea día de flojera."
+  - Pocos pasos que rinden mucho sabor — dorar bien la proteína y hacer la salsa en la misma sartén (desglasar con caldo, vino o cítrico).
+  - Marinadas cortas y potentes (chiles secos, cítricos, soya, ajo, jengibre, comino).
+  - Probar y ajustar al final — sal, ácido (limón), dulce y picante en equilibrio.
+  - Una salsa o aderezo casero levanta el platillo (chimichurri, salsa verde cremosa de jalapeño, salsa de cacahuate).
+  - Formatos de comida reconfortante — tacos, bowls, sándwiches, sopas, pasta de una olla — y lotes que se guardan para la semana.
+
+platillos:
+  - {nombre: Pollo francese, cocina: italoamericana, idea: "pechuga aplanada, enharinada y luego en huevo, dorada; salsa de limón, ajo y caldo en la misma sartén", ajuste_fit: "poca harina, aceite en spray, salsa con caldo y un toque de mantequilla"}
+  - {nombre: Chili de res con frijol, cocina: americana, idea: "res molida + poblano + jitomate + frijoles, a fuego lento; toque de cacao, salsa de pescado y limón al final", ajuste_fit: "res magra 90/10 sin tocino, sin azúcar morena; rinde para meal prep"}
+  - {nombre: Burrito de arrachera estilo Cali, cocina: mexicana, idea: "carne marinada en guajillo, ancho, comino, ajo y limón; guacamole fresco", ajuste_fit: "tortilla integral de tamaño normal, aguacate medido, sin papas"}
+  - {nombre: Salsa de jitomate del domingo, cocina: italiana, idea: "sofrito de cebolla, zanahoria y ajo; pasta de tomate, jitomate entero, hierbas y parmesano, cocción larga", ajuste_fit: "poco aceite; base en lote para pasta, albóndigas y pollo parmesano"}
+  - {nombre: Smashburger de cebolla, cocina: americana, idea: "bolita de res aplastada sobre cebolla en rodajas finas en plancha muy caliente", ajuste_fit: "res 90/10, pan integral o en lechuga, queso medido"}
+  - {nombre: Curry verde thai en lote, cocina: thai, idea: "pollo en tiras, pimientos, champiñón y espinaca con pasta de curry verde, jengibre, ajo y limón", ajuste_fit: "pechuga, leche de coco light, arroz medido; rinde para varios días"}
+  - {nombre: Bowl coreano de res, cocina: coreana, idea: "res molida salteada con soya, jengibre, ajo, gochujang y aceite de ajonjolí sobre arroz con espinaca", ajuste_fit: "res magra, endulzar mínimo, mucha verdura"}
+  - {nombre: Pollo bruschetta, cocina: italiana, idea: "pechuga a la plancha cubierta con jitomate, albahaca, ajo y balsámico", ajuste_fit: "ya es ligero; queso opcional y medido"}
+  - {nombre: Filete grueso sellado, cocina: americana, idea: "corte grueso sellado en hierro, bañado al final con ajo y romero; termómetro", ajuste_fit: "corte magro (sirloin, filete), mantequilla mínima"}
+  - {nombre: Pollo teriyaki de food court, cocina: japonesa/americana, idea: "muslo en trozos marinado, salteado y glaseado con teriyaki, jengibre y ajo", ajuste_fit: "pechuga o muslo sin piel, salsa reducida sin azúcar extra"}
+  - {nombre: Alitas de ajo confitado y parmesano, cocina: americana, idea: "alitas al horno muy crujientes, bañadas en ajo confitado, parmesano y hierbas", ajuste_fit: "usar pechuga en tiras al horno con la misma mezcla, poca mantequilla"}
+  - {nombre: Cerdo deshebrado fácil, cocina: americana, idea: "espaldilla frotada con paprika, ajo, cebolla y mostaza, braseada en olla con cerveza", ajuste_fit: "lomo de cerdo en olla de presión, salsa BBQ medida; tacos o bowls"}
+  - {nombre: Pizza de pan francés, cocina: italoamericana, idea: "baguette abierta con mantequilla de ajo, salsa de jitomate casera y queso al horno", ajuste_fit: "pan integral, pechuga o jamón de pavo, mozzarella light"}
+  - {nombre: Burrito de res con arroz mexicano, cocina: mexicana, idea: "res molida especiada (chile, comino, orégano) + arroz rojo + chipotle, dorado en sartén", ajuste_fit: "res magra, arroz medido, queso mínimo"}
+  - {nombre: Tostadas de frijol negro, cocina: mexicana, idea: "tostadas con frijoles negros sazonados, verdura fresca y salsa", ajuste_fit: "tostada horneada, agregar pollo o huevo para proteína"}
+  - {nombre: Biscuits de mantequilla y miel en sartén de hierro, cocina: americana, idea: "biscuits de cuchara horneados en sartén de hierro, barnizados con mantequilla y miel", ajuste_fit: "harina integral o mitad avena, yogur griego en lugar de parte de la mantequilla, miel mínima; porción medida como carbohidrato del desayuno o colación"}
+  - {nombre: Nachos de arrachera, cocina: mexicana, idea: "carne marinada en soya, limón, ajo, comino y paprika; frijoles; salsa de queso", ajuste_fit: "totopos horneados medidos, salsa de queso con leche evaporada light"}
+  - {nombre: Fideos picantes de cacahuate, cocina: asiática, idea: "fideo de arroz con verduras salteadas y salsa de crema de cacahuate, soya, vinagre de arroz, limón y gochujang", ajuste_fit: "agregar pollo o camarón, crema de cacahuate medida"}
+  - {nombre: Camarones al ajillo con pasta (scampi), cocina: italoamericana, idea: "camarón con ajo, chile de árbol, limón y vino sobre espagueti", ajuste_fit: "pasta integral medida, mantequilla mínima"}
+  - {nombre: Pollo empanizado estilo buttermilk, cocina: americana, idea: "pollo marinado en jocoque/buttermilk y jugo de pepinillo, empanizado y crujiente", ajuste_fit: "al horno o freidora de aire en lugar de freír"}
+  - {nombre: Sliders de pollo con miel picante, cocina: americana, idea: "pollo crujiente glaseado con miel picante, paprika y cayena en pan pequeño", ajuste_fit: "pollo al horno, glaseado ligero, pan integral"}
+  - {nombre: Chilaquiles, cocina: mexicana, idea: "totopos en salsa de jitomate con ancho/guajillo; huevo, aguacate, cebolla encurtida, queso fresco", ajuste_fit: "totopos horneados, huevo o pollo, crema mínima"}
+  - {nombre: Tacos de pollo con miel y chipotle, cocina: mexicana, idea: "muslo marinado en chipotle, miel, soya, ajo y limón, sellado; ensalada de col con chipotle", ajuste_fit: "pechuga o muslo sin piel, miel mínima"}
+  - {nombre: Sándwich de pollo parmesano en pan de ajo, cocina: italoamericana, idea: "pollo empanizado en panko con hierbas, salsa de jitomate y mozzarella en pan de ajo", ajuste_fit: "pollo al horno, pan integral, mozzarella light"}
+  - {nombre: Albóndigas en salsa de jitomate, cocina: italoamericana, idea: "res y cerdo con pan, queso, ajo y huevo, cocidas en la salsa del domingo", ajuste_fit: "res magra o pavo, sin pan blanco (avena), servir con verduras o pasta medida"}
+  - {nombre: Ensalada griega, cocina: griega, idea: "pepino, jitomate, pimiento, cebolla morada, aceituna, feta y garbanzo con vinagreta de vino tinto", ajuste_fit: "agregar pollo o atún; feta y aceite medidos"}
+  - {nombre: Tortitas de jaiba picantes, cocina: americana, idea: "jaiba con totopo molido, chipotle/paprika, cilantro; remoulade de aguacate", ajuste_fit: "sellar con poco aceite; mayonesa light"}
+  - {nombre: Brochetas de salmón con soya y jengibre, cocina: asiática, idea: "salmón en cubos marinado en soya, jengibre y ajo, a la plancha o al horno", ajuste_fit: "ya es ligero; glaseado sin azúcar extra"}
+  - {nombre: Orzo de una olla con pollo, limón y alcachofa, cocina: mediterránea, idea: "pollo dorado, orzo cocido en caldo con alcachofa, jitomate cherry, espinaca, limón y parmesano", ajuste_fit: "pechuga, orzo medido; todo en una olla"}
+  - {nombre: Puntas de res al vino tinto, cocina: americana, idea: "sirloin en cubos sellado, salsa de vino tinto, ajo y caldo", ajuste_fit: "corte magro, sin crema"}
+  - {nombre: Espagueti aglio e olio, cocina: italiana, idea: "ajo laminado en aceite de oliva con chile de árbol y perejil", ajuste_fit: "agregar camarón o pollo; aceite medido"}
+  - {nombre: Ensalada de pollo búfalo, cocina: americana, idea: "pollo en salsa búfalo sobre lechuga crujiente con apio, zanahoria y aderezo ranch", ajuste_fit: "ranch con yogur griego"}
+  - {nombre: Tacos de arrachera con tortilla hecha a mano, cocina: mexicana, idea: "arrachera en marinada de chiles secos, jalapeño, ajo, naranja y limón; tortilla de masa fresca", ajuste_fit: "corte magro, tortillas medidas"}
+  - {nombre: Sopa de pollo con fideo, cocina: americana, idea: "caldo con cebolla, zanahoria, apio, tomillo, un toque de soya y limón; pollo deshebrado y fideo", ajuste_fit: "pechuga deshebrada, fideo medido; ideal en días fríos"}
+  - {nombre: Sándwich caliente de res y salchicha italiana, cocina: italoamericana, idea: "carne sazonada con orégano y chile en baguette con salsa de pizza y mozzarella gratinada", ajuste_fit: "pavo molido, pan integral, queso light"}
+
+salsas:
+  - {nombre: Ranch, ajuste_fit: "base de yogur griego con hierbas, ajo, cebolla en polvo y limón"}
+  - {nombre: Salsa para hamburguesa, ajuste_fit: "yogur o mayonesa light, catsup, mostaza, pepinillo, paprika"}
+  - {nombre: Chimichurri, ajuste_fit: "perejil, ajo, orégano, vinagre, chile; aceite medido"}
+  - {nombre: Salsa cremosa de jalapeño, ajuste_fit: "jalapeño y ajo asados, limón, cilantro; licuar con poco aceite"}
+  - {nombre: Salsa estilo Chick-fil-A, ajuste_fit: "yogur, BBQ, mostaza, limón y un toque de miel"}

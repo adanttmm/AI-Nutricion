@@ -1,7 +1,7 @@
 # Generado automáticamente por `python main.py actualizar-recetas-ref`
 # desde la colección de TikTok y el tablero de Pinterest del cocinero.
 # Puedes corregir campos a mano; los ids existentes nunca se re-analizan.
-actualizado: '2026-10-23'
+actualizado: '2026-11-26'
 recetas:
 - id: pinterest-399553798164680346
   platillo: Roles de canela caseros
@@ -4230,6 +4230,7 @@ recetas:
   caption: 'Página del Pin Te contamos el secreto para cocinar un pescado a la talla. Esto contiene una imagen de: Te contamos
     el secreto para cocinar un pescado a la talla.'
   agregado: '2026-09-23'
+  ultimo_uso: '2026-10-26'
 - id: pinterest-399553798216871392
   platillo: Bao buns rellenos de pollo glaseado
   cocina: China
@@ -7987,6 +7988,7 @@ recetas:
     breakfast... what could be better?! All you need is ⬇️ For the baked oats: 2 eggs 1 cup milk 3 tablespoon maple syrup
     1 teaspoon vanilla extract ½ cup unsweetened applesauce'
   agregado: '2026-10-23'
+  ultimo_uso: '2026-10-26'
 - id: tiktok-7697435218717789471
   platillo: Burritos congelados de res, papa y queso
   cocina: Mexicana
@@ -8285,6 +8287,7 @@ recetas:
     Rice Bowl These were soooooooo friggin delicious, you’re not going to want to miss an episode so follow along and head
     over to mob.co.uk to get the recipes creado por '
   agregado: '2026-10-23'
+  ultimo_uso: '2026-10-26'
 - id: tiktok-7699469120944852244
   platillo: Crema de calabaza con ajo y crotones
   cocina: Otra
@@ -8306,6 +8309,551 @@ recetas:
     🫠 INGREDIENTS: Pumpkin Soup: - 1 kg squash, peeled and cubed - 3 tbsp olive oil - ¼ cup butter - 15-20 cloves of garlic,
     chopped - 1 white onion, chopped - Chicken broth'
   agregado: '2026-10-23'
+- id: pinterest-399553798218567753
+  platillo: Galletas de naranja bañadas en chocolate
+  cocina: Americana
+  tipo: postre
+  proteina: vegetal
+  tecnica: horneado + baño de chocolate
+  ingredientes_clave:
+  - harina
+  - mantequilla
+  - jugo y ralladura de naranja
+  - azúcar
+  - chocolate oscuro
+  perfil: cítrico dulce con chocolate amargo
+  fuente: pinterest
+  url: https://mx.pinterest.com/pin/399553798218567753/
+  caption: 'Página del Pin Sin título Esto contiene una imagen de:'
+  agregado: '2026-10-23'
+- id: pinterest-399553798218589606
+  platillo: Tarta de limón con gelée de arándano azul
+  cocina: Francesa
+  tipo: postre
+  proteina: huevo
+  tecnica: masa quebrada horneada + curd y capa de fruta
+  ingredientes_clave:
+  - masa sablée
+  - limón
+  - huevo
+  - mantequilla
+  - arándanos azules
+  - azúcar
+  perfil: ácido, dulce, cremoso y afrutado
+  fuente: pinterest
+  url: https://mx.pinterest.com/pin/399553798218589606/
+  caption: 'Página del Pin Sin título Esto contiene una imagen de:'
+  agregado: '2026-11-26'
+- id: pinterest-399553798218643170
+  platillo: Korokke (croquetas japonesas de papa y carne)
+  cocina: Japonesa
+  tipo: comida
+  proteina: carne de res molida
+  tecnica: empanizado en panko y fritura profunda
+  ingredientes_clave:
+  - papa
+  - carne molida
+  - cebolla
+  - panko
+  - salsa tonkatsu
+  perfil: crujiente, cremoso, salado y umami
+  fuente: pinterest
+  url: https://mx.pinterest.com/pin/399553798218643170/
+  caption: 'Página del Pin A recipe for Korokke from the cookbook, Delicious Japanese Street Eats- Tara''s Multicultural Table-
+    These Japanese croquettes are filled with a potato and meat mixture, then fried until crisp and golden. Esto contiene
+    una imagen de:'
+  agregado: '2026-11-26'
+- id: tiktok-7691413515797597471
+  platillo: Muffins de huevo con tocino, verduras y queso cheddar
+  cocina: Americana
+  tipo: desayuno
+  proteina: huevo
+  tecnica: horneado en molde de muffins
+  ingredientes_clave:
+  - huevo
+  - tocino
+  - queso cheddar
+  - espinaca
+  - pimiento
+  perfil: salado, esponjoso, quesoso, práctico
+  fuente: tiktok
+  url: https://www.tiktok.com/@onebalancedlife/video/7691413515797597471
+  caption: 'This weeks meal plan on my substack! Linked in my bio! #easyrecipes #healthyrecipes #mealplan #mealprepideas #weeknightdinner
+    creado por Taylor Dadds con la música original sound de Isabela Taylor Dadds'
+  agregado: '2026-11-26'
+- id: tiktok-7701365943838002452
+  platillo: Dak bulgogi (pollo coreano marinado)
+  cocina: Coreana
+  tipo: comida
+  proteina: pollo
+  tecnica: marinado y salteado/caramelizado a la plancha
+  ingredientes_clave:
+  - muslo de pollo
+  - jugo de manzana
+  - salsa de soya
+  - ajo
+  - cebolla cambray
+  - aceite de ajonjolí
+  perfil: dulce, salado, caramelizado, umami
+  fuente: tiktok
+  url: https://www.tiktok.com/@shreddedandfed/video/7701365943838002452
+  caption: You all loved the beef bulgogi so much, I had to make a chicken version… and dare I say, it’s even better 🤭🇰🇷 Sweet,
+    savoury, caramelized chicken you can prep now and cook fresh later. I’ve already made a second batch! Served with short-grain
+    rice and Korean cucumber salad. 🇰🇷 DAK BULGOGI – 371 cal | 51P | 12F | 15C 🥢 INGREDIENTS (8 servings) • 2kg boneless,
+    skinless chicken thighs • 1 cup apple j
+  agregado: '2026-11-26'
+- id: tiktok-7693191289621318926
+  platillo: Sándwich de focaccia con milanesa de pollo crujiente
+  cocina: Italiana
+  tipo: comida
+  proteina: pollo
+  tecnica: empanizado y fritura + armado en focaccia
+  ingredientes_clave:
+  - pechuga de pollo
+  - focaccia
+  - mozzarella
+  - pimiento rojo asado
+  - arúgula
+  perfil: crujiente, cremoso, herbal, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@barefoodtim/video/7693191289621318926
+  caption: 'crispy chicken cutlet focaccia sandwiches with @Pompeian #cooking #sandwich #italianfood creado por TIM LAIELLI
+    con la música original sound de TIM LAIELLI TIM LAIELLI'
+  agregado: '2026-11-26'
+- id: tiktok-7701179341987646734
+  platillo: Bowl de arroz con pollo shawarma y salsa de yogur
+  cocina: Libanesa
+  tipo: comida
+  proteina: pollo
+  tecnica: marinado con especias y sellado en sartén
+  ingredientes_clave:
+  - pollo
+  - arroz amarillo
+  - especias shawarma
+  - yogur
+  - ajo
+  - limón
+  perfil: especiado, cítrico, cremoso, alto proteína
+  fuente: tiktok
+  url: https://www.tiktok.com/@chefroncooks/video/7701179341987646734
+  caption: 'EASY MEALS after WORK: Shawarma Chicken Rice Bowl w 59g Protein; 750 Calories Products: Chicken: @sproutsfarmersmarket
+    Spice Grinder: @kitchenaidusa Glass Bowl: @cookanyday Immersion Blender: @nutribullet creado por ChefRonCooks con la música
+    original sound - ChefRonCooks de ChefRonCooks ChefRonCooks'
+  agregado: '2026-11-26'
+- id: tiktok-7701877733063789842
+  platillo: Nopalitos curados en limón con cebolla y rábano
+  cocina: Mexicana
+  tipo: colación
+  proteina: vegetal
+  tecnica: curado en sal y limón
+  ingredientes_clave:
+  - nopal
+  - limón
+  - cebolla morada
+  - cilantro
+  - rábano
+  - chile
+  perfil: fresco, ácido, crujiente, ligero
+  fuente: tiktok
+  url: https://www.tiktok.com/@jusalud/video/7701877733063789842
+  caption: 'Nopalitos curados para la dieta #dieta #comida #saludable #salud #ensalada creado por JUSalud con la música sonido
+    original de JUSalud JUSalud'
+  agregado: '2026-11-26'
+- id: tiktok-7702176789610679574
+  platillo: Wraps de schnitzel de pollo crujiente estilo César
+  cocina: Americana
+  tipo: comida
+  proteina: pollo
+  tecnica: empanizado con yogur y horneado
+  ingredientes_clave:
+  - pechuga de pollo
+  - yogur griego
+  - pan molido
+  - parmesano
+  - tortilla de harina
+  - paprika
+  perfil: crujiente, cremoso, salado, proteico
+  fuente: tiktok
+  url: https://www.tiktok.com/@adamhoad_coaching/video/7702176789610679574
+  caption: '💾 Save this recipe for later HERE ⤵️✨ ━━━━━━━━━━ 🌯 Crispy Caesar Chicken Schnitzel Wraps Ingredients (serves 4):
+    🍗 Chicken Schnitzel 🍗 400g chicken breast 🥣 160g 0% Greek yoghurt 🍞 80g breadcrumbs 🧀 30g Parmesan, finely grated 🧄 1
+    tsp garlic powder 🌶️ 1 tsp paprika 🌿 1 tsp dried oregano 🌶️ Squeeze of Sriracha 🍋 Squeeze of lemon juice 🧂 Salt and black
+    pepper, to taste 🫒 Olive oil spray 🌯 Wrap & Fil'
+  agregado: '2026-11-26'
+- id: tiktok-7702762409026522390
+  platillo: Sopa cremosa de coliflor rostizada y cheddar
+  cocina: Inglesa
+  tipo: comida
+  proteina: vegetal
+  tecnica: rostizado y licuado en crema
+  ingredientes_clave:
+  - coliflor
+  - papa
+  - queso cheddar
+  - crema
+  - tomillo
+  - caldo de verduras
+  perfil: cremosa, tostada, quesosa, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@chefthombateman/video/7702762409026522390
+  caption: All about the Soup, Part 4. Roasted Cauliflower and Cheddar Soup Makes enough soup for 4 1 large cauliflower 2
+    medium onions 2 large potatoes 4 garlic cloves 1 tbsp fresh thyme leaves 1.5 litre vegetable stock 200ml double cream/almond
+    milk 120g butter 120g mature cheddar cheese Olive oil Chilli oil Salt White pepper Lemon juice 1. Slice through the cauliflower
+    and cut into quarters then in half a
+  agregado: '2026-11-26'
+- id: tiktok-7689473933975801118
+  platillo: Ensalada fresca de pepino, tomate cherry y garbanzos
+  cocina: Mediterránea
+  tipo: comida
+  proteina: garbanzo
+  tecnica: picado en crudo y aderezado
+  ingredientes_clave:
+  - pepino
+  - tomate cherry
+  - garbanzos
+  - cebolla morada
+  - limón
+  - aceite de oliva
+  perfil: fresca, ácida, crujiente, ligera
+  fuente: tiktok
+  url: https://www.tiktok.com/@yaidymakes_es/video/7689473933975801118
+  caption: 'Ensalada Fresca de Pepino y Garbanzos 🥒🍅 #controldeglucosa #almuerzosaludable #recetasfaciles Llevo seis años
+    cuidando la glucosa de mi esposo, y honestamente, esta ensalada sigue siendo uno de nuestros almuerzos favoritos. ¡Es
+    súper fresca y no toma nada de esfuerzo! Ingredientes: 1 pepino inglés grande, picadito 12 oz de tomatitos cherry, cortados
+    a la mitad 1/4 taza de cebolla lila, en lascas f'
+  agregado: '2026-11-26'
+- id: tiktok-7702116095204855071
+  platillo: Cebollas rellenas de carne al horno
+  cocina: Turca
+  tipo: comida
+  proteina: carne molida
+  tecnica: relleno y horneado en caldo
+  ingredientes_clave:
+  - cebolla
+  - carne molida
+  - arroz
+  - especias
+  - caldo
+  - perejil
+  perfil: dulce-salado, jugoso, especiado, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@al_dante_channel/video/7702116095204855071
+  caption: 'Stuffed Onions 📽Want to create videos like AL Dante? Check out the link in our bio. ☝️ ❂ Looking for the full
+    recipe? Find detailed step-by-step instructions, cooking times, and nutrition facts in the AL Dante Cooking App — available
+    through the link in our bio. ☝️ #meat #cooking #easyrecipes #foodart #foodie creado por AL Dante Channel | Food Art con
+    la música Leave The Door Open de Bruno Mars & '
+  agregado: '2026-11-26'
+- id: tiktok-7704258103973399830
+  platillo: Pollo al za'atar con ensalada de tomate y garbanzo y yogur de jalapeño
+  cocina: Libanesa
+  tipo: comida
+  proteina: pollo
+  tecnica: sellado en sartén con especias
+  ingredientes_clave:
+  - muslo de pollo
+  - za'atar
+  - garbanzos
+  - tomate cherry
+  - yogur
+  - jalapeño
+  perfil: herbal, ácido, picante, fresco
+  fuente: tiktok
+  url: https://www.tiktok.com/@finntonry/video/7704258103973399830
+  caption: '030 LOW CAL | ZA’ATAR CHICKEN, TOMATO & CHICKPEA SALAD WITH JALAPEÑO YOGHURT 💪 52 PROTEIN | 520 KCAL | 8 FIBRE
+    Recipe out now - link in bio. #5030 #healthyrecipes #lowcalorierecipes creado por finntonry con la música original sound
+    - finntonry de finntonry finntonry'
+  agregado: '2026-11-26'
+- id: tiktok-7704858098392894733
+  platillo: Sopa cremosa de calabaza butternut rostizada
+  cocina: Americana
+  tipo: comida
+  proteina: vegetal
+  tecnica: rostizado al horno y licuado
+  ingredientes_clave:
+  - calabaza butternut
+  - cebolla morada
+  - paprika
+  - chile en polvo
+  - hierbas italianas
+  perfil: dulce, ahumada, cremosa, especiada
+  fuente: tiktok
+  url: https://www.tiktok.com/@theplantslant/video/7704858098392894733
+  caption: 'Replying to @Koichi House of Mango 🥭 for the spices I just did paprika chili powder and some Italian seasoning.
+    Then baked at 350 untill…. It looked done 😅 #recipe #soup @dr.vegan creado por Liam con la música original sound de Liam
+    Liam'
+  agregado: '2026-11-26'
+- id: tiktok-7700738621850029342
+  platillo: Pollo horneado marinado con salsa de yogur y jalapeño
+  cocina: Mediterránea
+  tipo: comida
+  proteina: pollo
+  tecnica: marinado y horneado
+  ingredientes_clave:
+  - pollo
+  - salsa de tomate
+  - limón
+  - paprika
+  - yogur griego
+  - jalapeño
+  perfil: especiado, cítrico, jugoso, cremoso
+  fuente: tiktok
+  url: https://www.tiktok.com/@howiener/video/7700738621850029342
+  caption: 'Best Chicken Recipe on the internet?! 🍗🐥 recipe: Marinade chicken with olive oil, tomato sauce, lemon zest and
+    juice, garlic (forgot the clip), salt, pepper, paprika, chili powder for 2 hours or overnight • sauce: greek yogurt, olive
+    oil, jalapeño, green onion, cilantro, lemon juice, salt and pepper to taste • bake at 400 degrees for 40 mins source:
+    @shredhappens creado por howiener con la música '
+  agregado: '2026-11-26'
+- id: tiktok-7704856666575064351
+  platillo: Beijing beef en olla de cocción lenta
+  cocina: China
+  tipo: comida
+  proteina: res
+  tecnica: cocción lenta + glaseado en salsa
+  ingredientes_clave:
+  - chuck roast rebanado
+  - pimiento morrón
+  - cebolla
+  - salsa agridulce
+  - arroz blanco
+  perfil: dulce, ácido y ligeramente picante
+  fuente: tiktok
+  url: https://www.tiktok.com/@406bbq/video/7704856666575064351
+  caption: 'Crockpot Beijing Beef 🥩🔥 Crockpot Series Episode 14: Beijing Beef This is my crockpot series, where I help you
+    make easy recipes so good you might find a spouse or impress the one you’ve got 🙌 Sweet, tangy, slightly spicy Beijing
+    beef flavor without the deep-frying! This version isn’t as heavy, with tender beef, peppers, and onions coated in that
+    sauce🔥 Ingredients: 2–2½ lb thinly sliced chuck roa'
+  agregado: '2026-11-26'
+- id: tiktok-7702092064929975574
+  platillo: Pollo con col estilo adobo en una sartén
+  cocina: Otra
+  tipo: comida
+  proteina: pollo
+  tecnica: sellado + estofado en una sartén
+  ingredientes_clave:
+  - muslo de pollo
+  - col
+  - salsa de soya
+  - vinagre
+  - arroz
+  perfil: salado, ácido, umami, alto en proteína
+  fuente: tiktok
+  url: https://www.tiktok.com/@finntonry/video/7702092064929975574
+  caption: '5030 1PAN | CHICKEN & CABBAGE ADOBO 💪 55 PROTEIN | 725 KCAL Full recipe out now - link in bio 🐽 #5030 #highprotein
+    #healthyrecipes #onepan creado por finntonry con la música original sound - finntonry de finntonry finntonry'
+  agregado: '2026-11-26'
+- id: tiktok-7704605830607408406
+  platillo: Caldito de huitlacoche con dumplings mexicanos
+  cocina: Mexicana
+  tipo: comida
+  proteina: vegetal
+  tecnica: caldo + masa rellena hervida
+  ingredientes_clave:
+  - huitlacoche
+  - masa de maíz
+  - epazote
+  - salsa de jitomate
+  - limón
+  perfil: terroso, herbal, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@juliusfiedler/video/7704605830607408406
+  caption: 'Ever heard of Mexican dumplings? 🇲🇽 Full recipe on my website (link in bio) 👏 #calditodehuitlacoche #mexico #soup
+    #TheMainIngredient creado por juliusfiedler con la música original sound de juliusfiedler juliusfiedler'
+  agregado: '2026-11-26'
+- id: tiktok-7694071615809654046
+  platillo: Pot roast de res con papas y zanahorias
+  cocina: Americana
+  tipo: comida
+  proteina: res
+  tecnica: cocción lenta + gravy
+  ingredientes_clave:
+  - chuck roast
+  - papa
+  - zanahoria
+  - cebolla
+  - caldo de res
+  perfil: profundo, salado, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@406bbq/video/7694071615809654046
+  caption: 'Crockpot Chuck Roast Pot Roast 🥩🥕🔥 Crockpot Series Episode 10: Pot Roast This is my crockpot series, where I help
+    you make easy recipes so good you might find a spouse or impress the one you’ve got. Tender beef, potatoes and vegetables
+    covered in savory gravy—this is the kind of comfort food you want when the weather cools down. The crockpot does the work
+    and you take the credit! 🙌🏽🔥 Ingredients: '
+  agregado: '2026-11-26'
+- id: tiktok-7701795199743429911
+  platillo: Sopa de calabaza al curry con coco
+  cocina: Thai
+  tipo: comida
+  proteina: vegetal
+  tecnica: sofrito + hervido y licuado
+  ingredientes_clave:
+  - calabaza
+  - leche de coco
+  - jengibre
+  - chile rojo
+  - cilantro
+  perfil: cremosa, especiada, dulce y picante
+  fuente: tiktok
+  url: https://www.tiktok.com/@chefthombateman/video/7701795199743429911
+  caption: All about the Soup Part 3. Curried Pumpkin and Coconut Soup. 2 medium onions finely sliced 4 garlic cloves finely
+    sliced 10g ginger finely sliced 2 medium carrots finely sliced 1 small red chilli finely sliced Handful of coriander stalks
+    sliced Splash of Olive oil 10g butter Pinch of salt 1 tin of coconut milk 500ml vegetable stock 1 small pumpkin seeds
+    removed (but saved) peeled and roughly chopp
+  agregado: '2026-11-26'
+- id: tiktok-7707670817735232790
+  platillo: Tagliatelle cremoso con pollo y champiñones
+  cocina: Italiana
+  tipo: comida
+  proteina: pollo
+  tecnica: sellado + salsa cremosa
+  ingredientes_clave:
+  - tagliatelle
+  - pechuga de pollo
+  - champiñones
+  - crema
+  - ajo
+  perfil: cremoso, ajoso, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@mush.kitchen/video/7707670817735232790
+  caption: Episode 2 of the Weekly Roation, pasta edition. Creamy garlic chicken and mushroom tagliatelle 🤤. All recipes on
+    my Substack. creado por matt con la música original sound de matt matt
+  agregado: '2026-11-26'
+- id: tiktok-7707058869641547022
+  platillo: Pollo thai con salsa de cacahuate y fideos
+  cocina: Thai
+  tipo: comida
+  proteina: pollo
+  tecnica: cocción lenta + salsa de cacahuate
+  ingredientes_clave:
+  - muslo de pollo
+  - crema de cacahuate
+  - fideos
+  - zanahoria
+  - cilantro
+  perfil: cremoso, nuez, dulce y picante
+  fuente: tiktok
+  url: https://www.tiktok.com/@406bbq/video/7707058869641547022
+  caption: 'Thai Peanut Chicken & Noodles 🥜🍜 Crockpot Series Episode 16: Thai Peanut Chicken & Noodles This is my crockpot
+    series, where I help you make easy recipes so good you might find a spouse or impress the one you’ve got. This Thai-inspired
+    dish was so good: tender chicken, creamy peanut sauce and noodles coated in all that flavor! Ingredients: 2 lb boneless,
+    skinless chicken thighs 2 tablespoons of Bu'
+  agregado: '2026-11-26'
+- id: tiktok-7701834565857414414
+  platillo: Bowl de res deshebrada en curry rojo con coco
+  cocina: Thai
+  tipo: comida
+  proteina: res
+  tecnica: braseado en olla de hierro
+  ingredientes_clave:
+  - chuck roast
+  - pasta de curry rojo
+  - leche de coco
+  - ajo
+  - arroz
+  perfil: cremoso, picante y especiado
+  fuente: tiktok
+  url: https://www.tiktok.com/@superfoodsguy/video/7701834565857414414
+  caption: 'Coconut Red Curry Shredded Beef Bowls 🥥🥩🌶️ Creamy, spicy, and nourishing, this fall-apart coconut curry beef is
+    perfect for the colder months ahead. I LOVE my Dutch oven from @Hedley & Bennett ... Beautiful design, 6.5-qt enameled
+    cast iron for steady heat, and a tight-fitting lid that keeps braises tender. Here’s the recipe… Ingredients: – 2½ to
+    3 lb. chuck roast – 2 to 3 T. Thai red curry paste,'
+  agregado: '2026-11-26'
+- id: tiktok-7706660690597088526
+  platillo: Res estilo mongoliano con udon
+  cocina: China
+  tipo: comida
+  proteina: res
+  tecnica: braseado + salteado con fideos
+  ingredientes_clave:
+  - chuck roast
+  - salsa de soya
+  - miel
+  - jengibre
+  - udon
+  perfil: dulce, salado, umami intenso
+  fuente: tiktok
+  url: https://www.tiktok.com/@superfoodsguy/video/7706660690597088526
+  caption: 'Mongolian Style Beef Udon Recipe 🍜🥩🔥 Ingredients: – 2½ - 3lb. chuck roast – 1 medium yellow onion, sliced – 1
+    whole head garlic, cloves separated and peeled – 2 cups beef bone broth, plus more if needed – ⅓ cup regular soy sauce
+    – ¼ to ⅓ cup honey, depending how sweet you want it – 1½ T. finely grated fresh ginger – 2 T. rice vinegar, divided –
+    1 tsp. black pepper – 21 oz. precooked udon noodles ('
+  agregado: '2026-11-26'
+- id: tiktok-7709665524547996959
+  platillo: Pollo mongoliano con fideos en olla lenta
+  cocina: China
+  tipo: comida
+  proteina: pollo
+  tecnica: sellado fuerte + cocción lenta
+  ingredientes_clave:
+  - muslo de pollo
+  - salsa de soya
+  - ajo
+  - jengibre
+  - fideos
+  perfil: dulce-salado, ajoso, con ajonjolí
+  fuente: tiktok
+  url: https://www.tiktok.com/@406bbq/video/7709665524547996959
+  caption: 'Crockpot Mongolian Chicken & Noodles 🍗🍜🔥 Crockpot Series Episode 16 You asked for a chicken variation of my Mongolian
+    beef recipe, so here it is! Tender chicken, noodles and a sweet and savory garlic-ginger sauce. We hard-sear the chicken
+    for extra flavor, then the crockpot does the work and you take the credit! 🙌🏽🔥 Ingredients: 2 lb boneless, skinless chicken
+    thighs Your favorite all-purpose seas'
+  agregado: '2026-11-26'
+- id: tiktok-7710408085067549983
+  platillo: Res a la pimienta negra con udon
+  cocina: China
+  tipo: comida
+  proteina: res
+  tecnica: cocción lenta + salsa salteada
+  ingredientes_clave:
+  - short rib flanken
+  - pimienta negra
+  - pimientos
+  - cebolla
+  - udon
+  perfil: picoso a pimienta, ajoso, umami
+  fuente: tiktok
+  url: https://www.tiktok.com/@406bbq/video/7710408085067549983
+  caption: 'Crockpot Black Pepper Beef & Udon 🥩🍜🔥 Crockpot Series Episode 17: Black Pepper Beef & Udon Tender short ribs,
+    thick udon noodles, and colorful peppers coated in a savory, garlicky black pepper sauce. The crockpot does the work and
+    you take the credit! 🙌🏽 Save this recipe for your next noodle night! Ingredients: 2–3 lb thin flanken-cut beef short ribs
+    1 tbsp neutral oil, for searing 1 large onion, '
+  agregado: '2026-11-26'
+- id: tiktok-7709917465853037846
+  platillo: Rigatoni cremoso con salchicha italiana y brócoli
+  cocina: Italiana
+  tipo: comida
+  proteina: salchicha de cerdo
+  tecnica: sofrito + salsa cremosa emulsionada con agua de pasta
+  ingredientes_clave:
+  - rigatoni
+  - salchicha italiana
+  - brócoli
+  - crema
+  - parmesano
+  - ajo
+  perfil: cremoso, salado, especiado, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@mush.kitchen/video/7709917465853037846
+  caption: creamy sausage and broccoli rigatoni, episode 3 of the weekly rotation - pasta edition. This one has been in our
+    rotation for a while and for good reason 🤤 creado por matt con la música Original Sound de TikTok Advertiser matt
+  agregado: '2026-11-26'
+- id: tiktok-7699154101535247638
+  platillo: Sopa cremosa de curry rojo con fideos de arroz
+  cocina: Thai
+  tipo: comida
+  proteina: vegetal
+  tecnica: fritura de pasta de curry + hervido con leche de coco
+  ingredientes_clave:
+  - pasta de curry rojo
+  - leche de coco
+  - fideos de arroz
+  - caldo
+  - lima
+  perfil: cremoso, picante, aromático, reconfortante
+  fuente: tiktok
+  url: https://www.tiktok.com/@alfiecooks/video/7699154101535247638
+  caption: 'tis the season for SOUP 🍜🍜🍜 make sure to follow along so you don’t miss what’s coming up 🤤 #soup #soupseason #ramen
+    #comfortfood #goodsoup creado por ALFIE STEINER con la música son original de La girl qui Crochète🌻 ALFIE STEINER'
+  agregado: '2026-11-26'
 descartados:
 - id: pinterest-399553798164757632
   url: https://mx.pinterest.com/pin/399553798164757632/
@@ -8520,3 +9068,18 @@ descartados:
 - id: tiktok-7690708689094708488
   url: https://www.tiktok.com/@brittanymccrystal/video/7690708689094708488
   motivo: plan semanal, sin receta específica
+- id: tiktok-7705086505819196686
+  url: https://www.tiktok.com/@barefoodtim/video/7705086505819196686
+  motivo: compilado semanal sin receta específica
+- id: tiktok-7704718534018010370
+  url: https://www.tiktok.com/@mush.kitchen/video/7704718534018010370
+  motivo: promo de recetario semanal
+- id: tiktok-7707679339600432397
+  url: https://www.tiktok.com/@barefoodtim/video/7707679339600432397
+  motivo: compilación de menú semanal
+- id: tiktok-7698169090292190478
+  url: https://www.tiktok.com/@theplantslant/video/7698169090292190478
+  motivo: video de reacción, sin receta
+- id: tiktok-7710299914697264397
+  url: https://www.tiktok.com/@barefoodtim/video/7710299914697264397
+  motivo: compilación de menú semanal

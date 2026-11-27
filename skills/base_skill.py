@@ -52,6 +52,7 @@ class BaseSkill:
     # tool loop needed; get_final_message() already returns the model's answer
     # after its internal search iterations). No beta header required.
     WEB_SEARCH_TOOL_TYPE = "web_search_20260209"
+    MAX_PAUSE_CONTINUATIONS = 4
 
     @classmethod
     def _web_search_tool(cls, max_uses: int = 8) -> dict:
@@ -81,8 +82,21 @@ class BaseSkill:
             token_tracker.check_budget()
             response = self._stream_with_retry(system, user_message, budget, tools=tools)
             token_tracker.record(self.__class__.__name__, response.usage, self.MODEL)
+            content = list(response.content)
+            # Server-side tool loops (web search) can pause after ~10 iterations;
+            # resend the paused assistant turn and the server resumes it.
+            continuations = 0
+            while response.stop_reason == "pause_turn" and continuations < self.MAX_PAUSE_CONTINUATIONS:
+                continuations += 1
+                token_tracker.check_budget()
+                response = self._stream_with_retry(
+                    system, user_message, budget, tools=tools, assistant_prefix=content,
+                )
+                token_tracker.record(self.__class__.__name__, response.usage, self.MODEL)
+                content += list(response.content)
+            self.last_response_content = content
             if response.stop_reason != "max_tokens":
-                return self._extract_text(response.content)
+                return self._extract_text(content)
 
             if budget >= self.MAX_TOKENS_CEILING or attempt >= 3:
                 raise RuntimeError(
@@ -125,7 +139,8 @@ class BaseSkill:
         return "".join(b.text for b in content_blocks if getattr(b, "type", None) == "text")
 
     def _stream_with_retry(self, system: str, user_message: str | list, max_tokens: int,
-                            max_attempts: int = 3, tools: list | None = None):
+                            max_attempts: int = 3, tools: list | None = None,
+                            assistant_prefix: list | None = None):
         """Open a streaming request, retrying on transient connection drops.
 
         Large max_tokens requests must stream (see
@@ -147,7 +162,8 @@ class BaseSkill:
                     "cache_control": {"type": "ephemeral"},
                 }
             ],
-            messages=[{"role": "user", "content": user_message}],
+            messages=[{"role": "user", "content": user_message}]
+            + ([{"role": "assistant", "content": assistant_prefix}] if assistant_prefix else []),
             # "high" is the model default; "medium" cuts thinking-token spend and
             # latency substantially (measured: ~4x faster, ~3.5x cheaper on a real
             # menu generation) with no measured compliance regression — the

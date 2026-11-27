@@ -11,3 +11,6 @@ config/parsed_diets/
 
 # Prompts de ajuste de dieta: contienen datos personales de composición corporal
 *Ajuste*.md
+
+# Recetario de referencia (libro con derechos de autor) — solo local, no publicar en Pages
+docs/dishingitout.pdf

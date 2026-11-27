@@ -9,161 +9,58 @@ from .base_skill import BaseSkill
 
 class DietParserSkill(BaseSkill):
 
-    PARSER_SYSTEM_PROMPT = """Eres un nutriólogo experto en analizar documentos nutricionales escaneados.
+    PARSER_SYSTEM_PROMPT = """Extraes un plan alimentario escaneado (imágenes) a YAML.
 
-TAREA:
-Lee las imágenes y extrae la información nutricional. Hay dos tipos de documento:
+- Extrae alimentos y cantidades por tiempo de comida y calcula kcal + macros.
+- Sin gramaje exacto → porción estándar mexicana en gramos.
+- Suplementos (vitaminas, L-carnitina) no cuentan en las kcal.
+- Claves: DESAYUNO→desayuno · ALMUERZO/COLACIÓN AM→colacion_am · COMIDA→comida · MERIENDA/COLACIÓN PM→colacion_pm · CENA→cena.
 
-A) PLAN ALIMENTARIO — tiene tiempos de comida (desayuno, comida, cena…) con alimentos y cantidades.
-   → Extrae alimentos, cantidades y calcula calorías + macros.
+Referencia por porción (kcal P C G):
+proteína polvo 30g 120/24/3/1.5 · pechuga pollo/pavo cocida 100g 165/31/0/3.6 · res magra cocida 100g 215/26/0/12 · salmón cocido 100g 208/20/0/13 · huevo 50g 77/6/0.6/5.3 · avena 10g 38/1.7/6.6/0.7 · arroz cocido 200g 260/5.4/56/0.6 · tortilla maíz 30g 65/1.5/13/0.8 · pan integral 30g 80/3/14/1.2 · chapata 80g 210/7/40/2.5 · pasta cocida 150g 220/8/43/1.3 · fresas 150g 50/1/12/0.5 · manzana 180g 95/0.5/25/0.3 · aguacate 45g 72/0.9/3.9/6.5 · nueces 20g 130/3/2.7/13 · crema cacahuate 16g 96/4/3.4/8 · miel agave 7g 21/0/5.8/0 · jícama 130g 50/1/12/0.1 · espárragos 134g 27/3/5/0.2 · espinaca 30g 7/0.9/1.1/0.1 · gelatina light 240ml 10/1/1/0
 
-B) ANÁLISIS DE COMPOSICIÓN CORPORAL — solo tiene medidas corporales sin plan de comidas.
-   → Deriva las metas nutricionales con las fórmulas de abajo.
-
-DERIVACIÓN DE METAS DESDE COMPOSICIÓN CORPORAL:
-1. TMB (Mifflin-St Jeor):
-   Mujer: 10×peso_kg + 6.25×altura_cm − 5×edad − 161
-   Hombre: 10×peso_kg + 6.25×altura_cm − 5×edad + 5
-   Si la altura no aparece o es inválida: estimar 165 cm (mujer) / 175 cm (hombre).
-2. GET = TMB × 1.55 (si no se especifica actividad)
-3. Ajuste por objetivo (leer sección "Control Músculo-Grasa" o equivalente):
-   Solo perder grasa → GET − 400 kcal
-   Solo ganar músculo → GET + 300 kcal
-   Recomposición (ambos) → GET sin cambio
-4. Macros:
-   Recomposición: proteína 2.0 g/kg · carbs 4 g/kg · grasas = kcal restantes ÷ 9
-   Pérdida grasa:  proteína 1.8 g/kg · carbs 3 g/kg · grasas = kcal restantes ÷ 9
-   Ganancia músculo: proteína 2.2 g/kg · carbs 5 g/kg · grasas = kcal restantes ÷ 9
-5. Distribuir en tiempos: desayuno 20 % · colacion_am 10 % · comida 30 % · colacion_pm 10 % · cena 25 %
-6. Marcar derived_from_body_composition: true y foods: [] en todos los tiempos.
-
-VALORES NUTRICIONALES DE REFERENCIA (por 100 g salvo indicación):
-Proteína en polvo (1 porción 30g): 120kcal P24 C3 G1.5
-Pechuga de pollo/pavo (cocida): 165kcal P31 C0 G3.6
-Filete de res magro (cocido): 215kcal P26 C0 G12
-Salmón (cocido): 208kcal P20 C0 G13
-Huevo entero (1 pza 50g): 77kcal P6 C0.6 G5.3
-Avena cruda (1 cda sopera 10g): 38kcal P1.7 C6.6 G0.7
-Arroz cocido (1 taza 200g): 260kcal P5.4 C56 G0.6
-Tortilla maíz (1 pza 30g): 65kcal P1.5 C13 G0.8
-Pan integral (1 rebanada 30g): 80kcal P3 C14 G1.2
-Chapata (1 pza 80g): 210kcal P7 C40 G2.5
-Pasta cocida (1 taza 150g): 220kcal P8 C43 G1.3
-Fresas (1 taza 150g): 50kcal P1 C12 G0.5
-Manzana (1 pza 180g): 95kcal P0.5 C25 G0.3
-Aguacate (1/4 pza 45g): 72kcal P0.9 C3.9 G6.5
-Nueces (2 cdas 20g): 130kcal P3 C2.7 G13
-Mantequilla de cacahuate (1 cda 16g): 96kcal P4 C3.4 G8
-Miel de agave (1 cdita 7g): 21kcal P0 C5.8 G0
-Jícama (1 taza 130g): 50kcal P1 C12 G0.1
-Espárragos (1 taza 134g): 27kcal P3 C5 G0.2
-Espinaca cruda (1 taza 30g): 7kcal P0.9 C1.1 G0.1
-Gelatina light (1 taza 240ml): 10kcal P1 C1 G0
-
-REGLAS:
-- Si hay opciones ("A o B"), calcular el promedio.
-- Ignorar suplementos (vitaminas, L-carnitina) en el conteo calórico de comidas.
-- Para cantidades sin gramaje exacto, usar porción estándar mexicana.
-- Mapeo de términos → clave estándar:
-  DESAYUNO → desayuno
-  ALMUERZO / COLACIÓN AM → colacion_am
-  COMIDA / ALMUERZO PRINCIPAL → comida
-  MERIENDA / COLACIÓN PM → colacion_pm
-  CENA → cena
-
-RESPONDE ÚNICAMENTE con YAML válido. Sin texto adicional. Sin markdown fences.
-
+Responde SOLO YAML válido, sin fences:
 document_type: "diet_plan"
-person: "[nombre o iniciales]"
+person: "[iniciales]"
 document_date: "[YYYY-MM-DD o null]"
-plan_number: "[número si aparece, null si no]"
-goal: "[pérdida de grasa / ganancia muscular / recomposición / mantenimiento]"
-nutritionist: "[nombre o null]"
-derived_from_body_composition: false
-
-daily_targets:
-  calories: float
-  protein_g: float
-  carbs_g: float
-  fat_g: float
-
+plan_number: "[número o null]"
+daily_targets: {calories: float, protein_g: float, carbs_g: float, fat_g: float}
 meal_structure:
-  desayuno:
+  desayuno:            # igual para colacion_am, comida, colacion_pm, cena (omitir las que no existan)
     calories: float
     protein_g: float
     carbs_g: float
     fat_g: float
     foods:
-      - name: "[alimento]"
-        quantity: "[cantidad exacta del documento]"
-        quantity_g: float
-        calories: float
-        protein_g: float
-        carbs_g: float
-        fat_g: float
-  colacion_am:
-    [mismo esquema — omitir si no existe]
-  comida:
-    [mismo esquema]
-  colacion_pm:
-    [mismo esquema — omitir si no existe]
-  cena:
-    [mismo esquema]
-
+      - {name: "...", quantity: "[como en el documento]", quantity_g: float, calories: float, protein_g: float, carbs_g: float, fat_g: float}
 supplements:
-  - name: "[suplemento]"
-    dose: "[dosis]"
-    timing: "[cuándo]"
-
+  - {name: "...", dose: "...", timing: "..."}
 special_instructions:
-  - "[instrucción]"
+  - "..."
 """
 
-    COMBINER_SYSTEM_PROMPT = """Eres un nutriólogo experto. Tienes los planes de dos personas que viven juntas y comen los MISMOS platillos con PORCIONES distintas.
+    COMBINER_SYSTEM_PROMPT = """Combinas los planes de dos personas que comen los MISMOS platillos con porciones distintas.
 
-Un plan puede tener alimentos específicos prescritos (foods con gramos exactos) y el otro puede tener solo metas calóricas (foods vacío). Ambos son válidos.
+- Conserva las metas de cada persona exactamente — no promediar.
+- Si una persona no tiene foods: reparte sus metas en los mismos tiempos de comida que la otra, foods: [].
+- household.shopping_daily_totals = suma de ambas personas.
 
-ESTRUCTURA OBLIGATORIA:
-
+Responde SOLO YAML:
 document_type: combined_diet_plan
 persons:
   [INICIALES]:
     goal: string
     derived_from_body_composition: bool
-    daily_targets:
-      calories: float
-      protein_g: float
-      carbs_g: float
-      fat_g: float
+    daily_targets: {calories: float, protein_g: float, carbs_g: float, fat_g: float}
     meal_structure:
-      desayuno:
-        calories: float
-        protein_g: float
-        carbs_g: float
-        fat_g: float
-        foods:
-          - name: string
-            quantity: string
-            quantity_g: float
-      [mismo esquema para colacion_am, comida, colacion_pm, cena — omitir si no existe]
+      desayuno:        # igual para colacion_am, comida, colacion_pm, cena (omitir las que no existan)
+        {calories: float, protein_g: float, carbs_g: float, fat_g: float, foods: [{name: string, quantity: string, quantity_g: float}]}
     supplements: []
     special_instructions: []
-  [INICIALES_2]:
-    [misma estructura]
-
+  [INICIALES_2]: [misma estructura]
 household:
-  shopping_daily_totals:
-    calories: float
-    protein_g: float
-    carbs_g: float
-    fat_g: float
-
-REGLAS:
-- Preservar metas individuales exactamente — NO promediar.
-- Para la persona sin foods prescritos: distribuir sus metas en los mismos tiempos que la otra persona, foods: [].
-- household.shopping_daily_totals = SUMA de ambas personas.
-
-RESPONDE ÚNICAMENTE con el YAML. Sin texto adicional. Sin markdown fences."""
+  shopping_daily_totals: {calories: float, protein_g: float, carbs_g: float, fat_g: float}
+"""
 
     def _render_pdf_to_images(self, pdf_path: Path) -> list:
         import fitz

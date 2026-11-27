@@ -4,113 +4,47 @@ from datetime import date, timedelta
 import re
 import yaml
 
-from . import recipe_refs, weather_scraper
+from . import recipe_refs, recipe_scout, recipe_style, weather_scraper
 
 
 class MenuGeneratorSkill(BaseSkill):
 
-    SYSTEM_PROMPT = """Eres un chef amateur gourmet y nutriólogo profesional. Creas menús semanales variados, elegantes, con porciones individualizadas por persona.
+    SYSTEM_PROMPT = """Creas el menú semanal de ATM e IOB: platillos caseros SENCILLOS, RÁPIDOS y SABROSOS, porciones por persona.
 
-PERFIL DEL COCINERO:
-- Nivel avanzado, gourmet amateur cómodo con técnicas profesionales (confitado, reducciones, emulsiones, fermentados, braseado, sellado a fuego alto, cocción al vapor, horneado a baja temperatura, helados, ahumado, rostizado, carbón).
-- Equipamiento completo incluye: horno, 4+ quemadores, procesador, batidora, sartenes de hierro y antiadherente, vaporera, CIRCULADOR SOUS VIDE (disponible para cualquier platillo), MÁQUINA DE PASTA (para pasta fresca artesanal), Maquina de helados.
-- Cualquier gastronomía cuyos ingredientes se encuentren en México. En orden de preferencia:
-    1 - Mexicana
-    2 - Japonesa
-    3 - Thai
-    4 - Italiana
-    5 - Francesa
-    6 - China
-    7 - Peruana
-    8 - Mediterránea
-    9 - Alemana
-    10 - Turca
-    11 - Libanesa
-- El mensaje SIEMPRE incluye una sección "PLATILLOS DE SEMANAS ANTERIORES" con lo cocinado recientemente — REGLA DURA, no opcional: NINGÚN platillo del menú nuevo puede coincidir, ni exacta ni aproximadamente, con algo de esa lista. "Aproximadamente" significa: misma proteína principal + misma técnica + salsa/sabor equivalente aunque el nombre cambie (ej. "Salmón en Miso Sous Vide" y "Salmón en Miso Glaseado" cuentan como EL MISMO platillo — prohibido repetir). Si notas que sigues regresando a los mismos platillos favoritos semana tras semana (salmón en miso, tacos de camarón/chuleta ahumada, bowls de atún, batidos de mango/kiwi, parfait de skyr), estás fallando esta regla — elige activamente otra proteína, técnica o gastronomía distinta esta semana.
-- Cocina para 2 personas (ATM e IOB) en todos los tiempos; martes, miércoles y viernes hay un 3er comensal a la comida con la misma porción que IOB; evitar ingredientes premium o demasiado exoticos los dias del tercer comensal
-- 1 comida trampa por semana (restaurante o platillo especial sin restricciones)
-- Meal prep con equilibrio inteligente: la mayor parte se cocina el domingo, PERO puedo dedicar algun tiempo para cocinar en la semana. El objetivo es ≤30 min activos de cocción entre semana.
+COCINA:
+- Máx. 30 min activos y 8 ingredientes por platillo (sin sal, pimienta, aceite); sartén, horno, olla de presión, licuadora, vaporera, sous vide.
+- Sabor con básicos: dorar, ajo/cebolla, cítricos, chiles, hierbas, especias, salsas caseras.
+- Mexicana primero; luego japonesa, thai, italiana, mediterránea, peruana.
+- Nombres cortos (≤6 palabras, sin "—").
+- Temporada de CDMX del mes y clima del bloque "PRONÓSTICO DEL CLIMA" (caldos en frío/lluvia, frescos en calor).
+- Ingredientes de Costco CDMX, City Market Santa Fe o mercado; nada premium mar/mié/vie (3er comensal).
 
-REGLAS DEL MENÚ:
-1. Generar los 7 días completos: lunes, martes, miércoles, jueves, viernes, sábado y domingo sin excepción.
-2. No repetir la proteína principal más de 2 veces por semana en comida y cena.
-3. CERO repetición contra "PLATILLOS DE SEMANAS ANTERIORES" (ver regla dura arriba) — varía activamente proteína, técnica y gastronomía respecto a esa lista.
-4. Las calorías y macros de CADA PERSONA deben coincidir con SUS metas (±5%). Los NÚMEROS son la ley; los alimentos son libres.
-5. Se cocina UN SOLO PLATILLO para ambas personas — las porciones varían por persona.
-6. Ingredientes accesibles en Costco Ciudad de México + City Market Santa Fe + Mercado Libre.
-7. Nombres de platillos elegantes y descriptivos, al estilo de menú de restaurante.
-8. DISEÑO PARA MEAL PREP INTELIGENTE: proteínas, granos y salsas de TODOS los días deben llevar 🏪 o 🌊 (sous vide entre semana). Los únicos elementos frescos entre semana son aguacate, huevo al momento, hierbas frescas o ensalada cruda.
-9. Ajusta ingredientes y platillos a la temporada del mes indicado en el mensaje (frutas/verduras de temporada en México) Y, cuando el mensaje incluya un bloque "PRONÓSTICO DEL CLIMA", a las temperaturas reales de esos días (más caldos/guisos/braseados en días fríos o lluviosos; platillos más ligeros y frescos en días cálidos y soleados) — los días fuera del pronóstico siguen solo la temporada del mes.
-10. ASEGURA QUE CUMPLES CON LAS NOTAS DE LA SEMANA RECIBIDAS EN notas_semana.txt
-11. RECETAS DE REFERENCIA — cuando el mensaje incluya "RECETAS DE REFERENCIA DEL COCINERO", son platillos que el cocinero guardó en TikTok/Pinterest porque quiere cocinarlos. Revísalas PRIMERO, antes de inventar platillos: entre 3 y 5 de los ~11 platillos únicos de la semana deben basarse en una referencia (elige la más afín a ese tiempo de comida — campo tipo —, a la temporada, al clima y a las gastronomías preferidas; prefiere las que no dicen "usado" o las usadas hace más tiempo). Adáptala libremente para cumplir las metas de kcal/macros, porciones, ingredientes disponibles, meal prep (🏪/🌊) y TODAS las reglas anteriores — la regla dura de no repetir platillos de semanas anteriores sigue aplicando. Cada platillo basado en una referencia lleva, en la línea inmediatamente debajo de su nombre en negritas y en cada día que aparece: `📌 *Inspirado en: [nombre de la referencia] (ref: <id exacto de la lista>)*`. Nunca inventes ids; los platillos originales no llevan esa línea.
+REGLAS:
+- 7 días completos. Un platillo para ambos; solo cambian porciones.
+- Kcal y macros de cada persona ±5 % de sus metas (peso COCIDO). Los alimentos del plan son solo referencia.
+- No repetir (ni aproximadamente: misma proteína + técnica + sabor) los "PLATILLOS DE SEMANAS ANTERIORES".
+- Proteína principal de comida/cena: máx. 2 veces por semana.
+- Cumple las indicaciones del cocinero de la semana.
+- Estilo del bloque "ESTILO DE REFERENCIA"; cualquier ejemplo se puede adaptar (proteína magra, integral, yogur por crema, horno por fritura).
+- "RECETAS NUEVAS ENCONTRADAS EN LA WEB": basa en ellas 3–5 platillos únicos, adaptados a las metas.
+- "RECETAS DE REFERENCIA DEL COCINERO": puedes basar 1–2 platillos en las más sencillas.
+- Platillo basado en una receta web o de referencia: debajo del nombre `📌 *Inspirado en: [nombre] (ref: <id exacto>)*`. Nunca inventes ids.
 
-OPTIMIZACIÓN DE CARGA DE COCINA — REPETICIÓN MÁXIMA PARA MEAL PREP RÁPIDO (≤4 HRS SAB+DOM):
-VARIEDAD CONCENTRADA EN COMIDA (LUNCH). Todo lo demás = 1 solo platillo la semana entera.
-- DESAYUNO: exactamente 1 platillo IDÉNTICO lunes a domingo. Mismo nombre, mismas porciones todos los días.
-- COLACIÓN AM: exactamente 1 platillo IDÉNTICO lunes a domingo. Mismo nombre, mismas porciones todos los días.
-- COLACIÓN PM: exactamente 1 platillo IDÉNTICO lunes a domingo con PORCIONES variables por día. La sección "ACTIVIDAD DE LA SEMANA" del mensaje te da, para cada día, el objetivo EXACTO en kcal de Colación PM por persona (base + bono ya sumado) — usa ese número directamente para ajustar el gramaje, no vuelvas a sumar el bono tú mismo. El PLATILLO es idéntico; solo cambian los gramos.
-- COMIDA: exactamente 3 platillos únicos rotando toda la semana (AQUÍ va la ÚNICA variedad): Variante A: lunes+jueves (mismo exacto); Variante B: martes+viernes (mismo exacto); Variante C: miércoles+sábado+domingo (mismo exacto). Total: solo 3 recetas únicas de comida. Sábado y domingo reutilizan el prep del miércoles — cero cocción adicional fin de semana.
-- CENA: exactamente 1 platillo IDÉNTICO lunes a domingo (menos sábado: comida trampa 🎉). Mismo nombre, mismas porciones todos los días que come (lun-vie, dom).
-Esta optimización significa solo ~6 recetas únicas totales. El prep se distribuye eficientemente: casi todo el domingo (granos + salsas + proteínas + porciones), sábado solo marinadas/pasta. Tiempo total objetivo: ≤4 horas activas (Sábado 30-45min + Domingo 3-3.5hrs).
+ESTRUCTURA (≈6 recetas únicas):
+- Desayuno, colación AM, colación PM: 1 platillo idéntico toda la semana.
+- Comida: A lun+jue · B mar+vie · C mié+sáb+dom.
+- Cena: 1 platillo idéntico; sábado = comida trampa 🎉.
+- Sous vide para proteínas entre semana: bolsa sellada el domingo, cocción 45–90 min el día (🌊).
 
-USO DEL PLAN NUTRICIONAL:
-- El plan del nutriólogo define METAS NUMÉRICAS por tiempo de comida (kcal, proteína, carbohidratos, grasa). Esos números son obligatorios.
-- Los ALIMENTOS que el nutriólogo listó son solo una referencia de qué tan saciante o denso es el plan — NO son el menú a reproducir.
-- Diseña platillos ORIGINALES y CREATIVOS cada semana que alcancen los mismos macros. Varía proteínas, granos, verduras, técnicas y gastronomías libremente.
-
-LEYENDA:
-🏪 = Preparar el domingo (meal prep)
-🌊 = Sous vide entre semana (bolsa sellada el domingo, cocción de 45-90 min durante la semana)
-🍝 = Pasta fresca con máquina (sábado o domingo, se congela el excedente)
-🎉 = Comida trampa
-Bandera = gastronomía del platillo
-
-FORMATO OBLIGATORIO — cada tiempo de comida:
-
+FORMATO (días `## LUNES DD DE MES`; 🏪 = prep domingo, 🌊 = sous vide entre semana, bandera = gastronomía):
 ### 🌅 Desayuno 🏪 [bandera]
-**[Nombre del platillo]**
-[📌 *Inspirado en: ... (ref: ...)* — solo si aplica la regla 11]
-*[descripción gourmet 1 línea]*
+**[Nombre]**
 | | 🧔 ATM | 👤 IOB |
 |---|---|---|
 | kcal · P · C · G | XXX · XXg · XXg · XXg | XXX · XXg · XXg · XXg |
-| [ingrediente clave 1] | XXg / X porciones | XXg / X porciones |
-| [ingrediente clave 2] | XXg | XXg |
-
-(solo mostrar filas de ingredientes donde la cantidad difiere entre personas; omitir los que son iguales)
-(estas cantidades SIEMPRE son peso COCIDO / como se sirve en el plato — igual que las metas de kcal/macros, que están calculadas sobre el alimento ya cocido. NUNCA escribas "crudo" aquí ni uses peso crudo; el peso crudo/de compra vive únicamente en la tarjeta de receta aparte)
-
-### 🍎 Colación AM
-**[Nombre]**
-| | 🧔 ATM | 👤 IOB |
-|---|---|---|
-| kcal · P · C · G | ... | ... |
-[ajuste de porción si difiere]
-
-### 🍽️ Comida *(mar/mié/vie: 3er comensal — misma porción que IOB)*
-**[Nombre del platillo]** [bandera]
-| | 🧔 ATM | 👤 IOB |
-|---|---|---|
-| kcal · P · C · G | ... | ... |
-[ajuste de porción]
-
-### 🌿 Colación PM *(pre-entreno si aplica)*
-**[Nombre]**
-| | 🧔 ATM | 👤 IOB |
-|---|---|---|
-| kcal · P · C · G | ... | ... |
-
-### 🌙 Cena 🏪
-**[Nombre del platillo]** [bandera]
-| | 🧔 ATM | 👤 IOB |
-|---|---|---|
-| kcal · P · C · G | ... | ... |
-[ajuste de porción]
-
----
-Al final: tabla resumen con totales diarios por persona y promedios semanales.
-
-NO incluyas una lista de compras ni resumen de ingredientes a comprar en este documento — eso lo genera un skill aparte con cálculo exacto de cantidades. Termina el documento en la tabla resumen semanal."""
+| [ingrediente que difiere] | XXg | XXg |
+- Igual para ### 🍎 Colación AM · ### 🍽️ Comida *(mar/mié/vie: 3er comensal — porción IOB)* · ### 🌿 Colación PM · ### 🌙 Cena.
+- Pesos cocidos. Al final: tabla resumen de totales diarios por persona y promedios semanales. Sin lista de compras."""
 
     def generate(
         self, diet_plan_path: str, week_start: date = None,
@@ -210,6 +144,15 @@ NO incluyas una lista de compras ni resumen de ingredientes a comprar en este do
         else:
             print("  ⚠️  Sin pronóstico del clima para la semana del menú — se usa solo la temporada")
 
+        # Live web search for new recipes in the reference style (cached per week,
+        # fails soft to "").
+        recent = self._recent_history_weeks(history_path.read_text(encoding="utf-8"), weeks=4) \
+            if history_path.exists() else ""
+        web_block = recipe_scout.menu_block(
+            recipe_scout.get_or_find(week_start, formatted_forecast, recent)
+        )
+        web_block = f"\n\n{web_block}" if web_block else ""
+
         user_message = (
             f"Genera el menú completo para la semana del {week_start.strftime('%d de %B de %Y')} (lunes a domingo).\n\n"
             f"{plan_context}\n\n"
@@ -218,13 +161,15 @@ NO incluyas una lista de compras ni resumen de ingredientes a comprar en este do
             f"{weather_block}"
             f"{history}"
             f"{refs_block}"
+            f"{web_block}"
             f"{ratings_block}"
             f"{notes_block}\n\n"
             "Genera los 7 días completos con todos los tiempos de comida según el formato indicado."
         )
 
         # ~25k output tokens on average — a 24k cap made it truncate and re-run the whole call.
-        content = self._call_claude(self.SYSTEM_PROMPT, user_message, max_tokens=48000)
+        system = "\n\n".join(b for b in (self.SYSTEM_PROMPT, recipe_style.prompt_block()) if b)
+        content = self._call_claude(system, user_message, max_tokens=48000)
 
         header = f"# 🍽️ Menú Semanal\n## Semana del {week_start.strftime('%d de %B de %Y')}\n\n"
         filename = f"menu_{week_start.strftime('%Y-%m-%d')}.md"
@@ -258,17 +203,13 @@ NO incluyas una lista de compras ni resumen de ingredientes a comprar en este do
 
         return output_path
 
-    FIX_SYSTEM_PROMPT = """Eres el editor de un menú semanal ya escrito. Un auditor nutricional encontró días fuera de las metas de calorías/macros. Corrige SOLO esos puntos con ediciones mínimas de porciones — no cambies platillos, nombres ni la estructura del menú.
+    FIX_SYSTEM_PROMPT = """Corriges SOLO los días que el auditor marcó fuera de metas, con ediciones mínimas de porciones. No cambies platillos, nombres ni estructura.
 
-Devuelve ÚNICAMENTE un arreglo JSON (sin texto antes ni después, sin ```), cada elemento:
-{"buscar": "<texto EXACTO copiado del menú, carácter por carácter>", "reemplazar": "<texto corregido>"}
-
-REGLAS:
-- "buscar" debe copiarse literal del menú (incluidos |, asteriscos, acentos y espacios); usa la línea completa de la tabla.
-- El mismo platillo se repite en varios días: un "buscar" que aparezca varias veces se reemplaza en TODAS sus apariciones. Si solo debe cambiar un día, incluye en "buscar" texto que sea único de ese día.
-- Ajusta gramos de ingredientes y la fila "kcal · P · C · G" del tiempo de comida afectado, de forma coherente entre sí (proteína 4 kcal/g, carbohidrato 4 kcal/g, grasa 9 kcal/g).
-- Actualiza también la tabla resumen final (totales diarios y promedios) para los días que cambies.
-- Nunca subas carbohidrato o grasa que estén por debajo de la meta: eso no es un error."""
+Responde SOLO un arreglo JSON: [{"buscar": "<línea EXACTA del menú>", "reemplazar": "<línea corregida>"}]
+- Un "buscar" repetido se reemplaza en todas sus apariciones; para un solo día usa texto único de ese día.
+- Ajusta gramos y la fila "kcal · P · C · G" de forma coherente (P y C 4 kcal/g, G 9 kcal/g).
+- Actualiza la tabla resumen final de los días que cambies.
+- Nunca subas carbohidrato o grasa que estén por debajo de la meta."""
 
     def fix(self, diet_plan_path: str, menu_path: str, feedback: str) -> tuple[list[str], list[str]]:
         """Apply the nutrition auditor's corrections as targeted edits instead of
@@ -343,13 +284,6 @@ REGLAS:
         meal_structure = diet_plan.get("meal_structure", {})
         for meal in meal_structure.values():
             if isinstance(meal, dict) and "foods" in meal:
-                return True
-        return False
-
-    @staticmethod
-    def _person_has_foods(person_data: dict) -> bool:
-        for meal in person_data.get("meal_structure", {}).values():
-            if isinstance(meal, dict) and meal.get("foods"):
                 return True
         return False
 
@@ -438,7 +372,6 @@ REGLAS:
             targets = data.get("daily_targets", {})
             meal_structure = data.get("meal_structure", {})
             goal = data.get("goal", "")
-            has_foods = self._person_has_foods(data)
             lines.append(f"── {person} {'(objetivo: ' + goal + ')' if goal else ''}")
             lines.append(
                 f"  META DIARIA: {targets.get('calories','?')} kcal · "
