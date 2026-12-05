@@ -31,7 +31,8 @@ FORMATO de cada tarjeta, sin otras secciones:
 📌 Basado en: [nombre](URL)   ← solo si el platillo tiene 📌
 | Porción | 🧔 ATM | 👤 IOB |
 |---|---|---|
-| [platillo o acompañamiento] | [peso cocido] | [peso cocido] |
+| [componente que se sirve: proteína, guarnición, salsa, tortilla…] | [peso cocido o piezas] | [peso cocido o piezas] |
+(una fila por componente del plato, con cantidades exactas para servir — nunca un total del platillo ni "+ extras")
 
 | Ingrediente | 🧔 ATM | 👤 IOB |
 |---|---|---|

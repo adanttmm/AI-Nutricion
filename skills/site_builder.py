@@ -531,36 +531,20 @@ class SiteBuilderSkill(BaseSkill):
         return '\n'.join(out)
 
     @staticmethod
-    def _extract_menu_serving_table_md(body: str) -> str:
-        """Extract per-ingredient SERVING (cooked, as-eaten) quantity rows from a menu
-        meal section, excluding the kcal/macro summary row. These come from the menu's
-        own ATM/IOB table, which tracks portions against the nutritionist's macro
-        targets (always cooked/as-served weights) — as opposed to the recipe card's
-        ingredient table, which lists raw/dry pre-cooking weights."""
-        lines = body.split('\n')
-        header_lines: list = []
-        ingr_lines: list = []
-        in_table = False
-        for line in lines:
+    def _extract_recipe_portion_table_md(rec_body: str) -> str:
+        """The recipe card's '| Porción | ATM | IOB |' table: cooked amount of each
+        served component per person — the plating guide."""
+        out: list = []
+        for line in rec_body.split('\n'):
             s = line.strip()
-            if not in_table:
-                if s.startswith('|') and 'ATM' in s and 'IOB' in s and 'kcal' not in s.lower():
-                    in_table = True
-                    header_lines.append(line)
+            if not out:
+                if s.startswith('|') and re.match(r'^\|\s*Porci[oó]n\s*\|', s):
+                    out.append(s)
+            elif s.startswith('|'):
+                out.append(s)
             else:
-                if not s.startswith('|'):
-                    break
-                if re.match(r'^\s*\|[-: |]+\|\s*$', s):
-                    header_lines.append(line)
-                    continue
-                if 'kcal' in s.lower():
-                    continue  # skip the kcal · P · C · G totals row
-                ingr_lines.append(line)
-        if not ingr_lines:
-            return ''
-        if header_lines:
-            header_lines[0] = re.sub(r'^\|\s*\|', '| Ingrediente |', header_lines[0], count=1)
-        return '\n'.join(header_lines + ingr_lines)
+                break
+        return '\n'.join(out) if len(out) > 2 else ''
 
     @staticmethod
     def _build_meals(menu_secs: list, rec_secs: list) -> list:
@@ -580,12 +564,10 @@ class SiteBuilderSkill(BaseSkill):
             clean_body = SiteBuilderSkill._strip_kcal_table(body)
             menu_html = SiteBuilderSkill._md_to_html(clean_body)
 
-            # Serving (cooked, as-eaten) ingredient quantities come from the menu's own
-            # ATM/IOB table — shown inline in the meal card.
-            serving_table_md = SiteBuilderSkill._extract_menu_serving_table_md(body)
-            ingr_table_html = SiteBuilderSkill._md_to_html(serving_table_md) if serving_table_md else ''
 
             rec = rec_by_label.get(menu_key) if menu_key else None
+            portion_md = SiteBuilderSkill._extract_recipe_portion_table_md(rec[1]) if rec else ''
+            serve_table_html = SiteBuilderSkill._md_to_html(portion_md) if portion_md else ''
             recipe_html = ''
             recipe_title = ''
             rkey_val = ''
@@ -608,7 +590,8 @@ class SiteBuilderSkill(BaseSkill):
                 'emoji':           emoji or '',
                 'label':           label,
                 'menu_html':       menu_html,
-                'ingr_table_html': ingr_table_html,
+                'serve_table_html': serve_table_html,
+                'third_diner':     'comensal' in label.lower(),
                 'recipe_title':    recipe_title,
                 'recipe_html':     recipe_html,
                 'rkey':            rkey_val,
@@ -1902,13 +1885,14 @@ function showDay(i, targetSlot) {
         '<div class="meal-card" data-emoji="' + (m.emoji || '') + '">' +
           '<div class="meal-card-header">' + m.label + '</div>' +
           '<div class="meal-card-body prose max-w-none">' + m.menu_html + '</div>';
-      if (m.ingr_table_html) {
+      if (m.serve_table_html) {
         html +=
-          '<div style="margin:.35rem 0 .5rem;padding:.5rem .75rem .4rem;' +
-            'background:rgba(74,145,158,.07);border-left:3px solid var(--teal);border-radius:0 .5rem .5rem 0">' +
-            '<div style="font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;' +
-              'color:var(--teal);margin-bottom:.3rem">🍽️ Ingredientes (porción servida, cocido)</div>' +
-            '<div class="prose max-w-none" style="font-size:.8rem">' + m.ingr_table_html + '</div>' +
+          '<div style="margin:.35rem 0 .5rem;padding:.55rem .8rem .45rem;' +
+            'background:rgba(206,106,107,.08);border-left:3px solid var(--terra);border-radius:0 .5rem .5rem 0">' +
+            '<div style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;' +
+              'color:var(--terra);margin-bottom:.3rem">🍽️ Para servir (cocido, por persona)</div>' +
+            '<div class="prose max-w-none" style="font-size:.85rem">' + m.serve_table_html + '</div>' +
+            (m.third_diner ? '<div style="font-size:.72rem;color:#718096;margin-top:.25rem">👥 3er comensal: misma porción que IOB.</div>' : '') +
           '</div>';
       }
       if (m.recipe_html) {
