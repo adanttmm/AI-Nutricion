@@ -16,7 +16,8 @@ COCINA:
 - Sabor con básicos: dorar, ajo/cebolla, cítricos, chiles, hierbas, especias, salsas caseras.
 - Mexicana primero; luego japonesa, thai, italiana, mediterránea, peruana.
 - Nombres cortos (≤6 palabras, sin "—").
-- Temporada de CDMX del mes y clima del bloque "PRONÓSTICO DEL CLIMA" (caldos en frío/lluvia, frescos en calor).
+- Frutas y verduras SOLO del bloque "PRODUCTOS DE TEMPORADA" (o básicos de todo el año); nada fuera de temporada.
+- Clima: cada día según "PRONÓSTICO DEL CLIMA" — frío/lluvia → caldos, sopas, guisos, cremas, platillos calientes; calor → frescos y ligeros. Escribe en el resumen inicial cómo influyó el clima.
 - Ingredientes de Costco CDMX, City Market Santa Fe o mercado; nada premium mar/mié/vie (3er comensal).
 
 REGLAS:
@@ -24,7 +25,7 @@ REGLAS:
 - Kcal y macros de cada persona ±5 % de sus metas (peso COCIDO). Los alimentos del plan son solo referencia.
 - No repetir (ni aproximadamente: misma proteína + técnica + sabor) los "PLATILLOS DE SEMANAS ANTERIORES".
 - Proteína principal de comida/cena: máx. 2 veces por semana.
-- Cumple las indicaciones del cocinero de la semana.
+- "INDICACIONES ESPECIALES DEL COCINERO" mandan sobre todo lo demás: usa lo que ya hay en casa, respeta lo que pide y no compres lo que dice que tiene. Escribe en el resumen inicial cómo se aplicó.
 - Estilo del bloque "ESTILO DE REFERENCIA"; cualquier ejemplo se puede adaptar (proteína magra, integral, yogur por crema, horno por fritura).
 - "RECETAS NUEVAS ENCONTRADAS EN LA WEB": basa en ellas 3–5 platillos únicos, adaptados a las metas.
 - "RECETAS DE REFERENCIA DEL COCINERO": puedes basar 1–2 platillos en las más sencillas.
@@ -73,41 +74,16 @@ FORMATO (días `## LUNES DD DE MES`; 🏪 = prep domingo, 🌊 = sous vide entre
                     f"prohibido repetir exacta o aproximadamente):\n{self._recent_history_weeks(text, weeks=4)}"
                 )
 
+        # Activity is listed only for timing (e.g. pre-workout snack) — the daily
+        # targets are the same every day, with no calorie extras.
         gym_days = self.user_profile.get("activity", {}).get("gym", {}).get("days", [])
         salsa_days = self.user_profile.get("activity", {}).get("salsa_dancing", {}).get("days", [])
-        gym_bonus = diet_plan.get("context", {}).get("gym_calorie_bonus", 150)
-        salsa_bonus = diet_plan.get("context", {}).get("salsa_calorie_bonus", 100)
-        # Convention already fixed by the system prompt: the gym bonus applies to
-        # ATM (who does gym), the salsa bonus to IOB (who does salsa dancing).
-        colacion_pm_base = self._colacion_pm_base(diet_plan)
         day_names = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
         days_info = []
         for i, day_name in enumerate(day_names):
             d = week_start + timedelta(days=i)
-            notes = []
-            if day_name in gym_days:
-                notes.append(f"+{gym_bonus} kcal (gym, ATM)")
-            if day_name in salsa_days:
-                notes.append(f"+{salsa_bonus} kcal (salsa, IOB)")
-            line = f"- {day_name.capitalize()} {d.strftime('%d/%m')}: {', '.join(notes) if notes else 'día normal'}"
-
-            # Compute the EXACT Colación PM target per person for this day —
-            # don't leave the addition to the model, that's exactly what was
-            # landing wrong (validator kept rejecting gym/salsa days for under-
-            # shooting calories because the bonus wasn't reliably applied).
-            if colacion_pm_base:
-                exact = []
-                for person, base in colacion_pm_base.items():
-                    bonus = 0
-                    if person == "ATM" and day_name in gym_days:
-                        bonus = gym_bonus
-                    elif person == "IOB" and day_name in salsa_days:
-                        bonus = salsa_bonus
-                    total = base + bonus
-                    detail = f"{base:.0f}+{bonus} bono" if bonus else f"{base:.0f}, sin bono"
-                    exact.append(f"{person}={total:.0f} kcal ({detail})")
-                line += f"\n    → Colación PM OBJETIVO EXACTO (usa este número, no recalcules): {' · '.join(exact)}"
-            days_info.append(line)
+            acts = [n for n, days in (("gym ATM", gym_days), ("salsa", salsa_days)) if day_name in days]
+            days_info.append(f"- {day_name.capitalize()} {d.strftime('%d/%m')}: {', '.join(acts) if acts else 'descanso'}")
 
         is_parsed = self._is_parsed_diet(diet_plan)
         plan_context = self._build_plan_context(diet_plan, is_parsed)
@@ -148,17 +124,21 @@ FORMATO (días `## LUNES DD DE MES`; 🏪 = prep domingo, 🌊 = sous vide entre
         # fails soft to "").
         recent = self._recent_history_weeks(history_path.read_text(encoding="utf-8"), weeks=4) \
             if history_path.exists() else ""
+        season_text = recipe_scout.season_block(recipe_scout.get_or_find_season(week_start))
         web_block = recipe_scout.menu_block(
-            recipe_scout.get_or_find(week_start, formatted_forecast, recent)
+            recipe_scout.get_or_find(week_start, formatted_forecast, recent,
+                                     season_text=season_text, week_notes=week_notes)
         )
         web_block = f"\n\n{web_block}" if web_block else ""
+        season_block = f"\n\n{season_text}" if season_text else ""
 
         user_message = (
             f"Genera el menú completo para la semana del {week_start.strftime('%d de %B de %Y')} (lunes a domingo).\n\n"
             f"{plan_context}\n\n"
-            f"ACTIVIDAD DE LA SEMANA:\n{chr(10).join(days_info)}\n\n"
+            f"ACTIVIDAD DE LA SEMANA (solo horarios; metas iguales todos los días, sin calorías extra):\n{chr(10).join(days_info)}\n\n"
             f"Comida trampa: {cheat_day.capitalize()} en la {cheat_time}"
             f"{weather_block}"
+            f"{season_block}"
             f"{history}"
             f"{refs_block}"
             f"{web_block}"
@@ -257,25 +237,6 @@ Responde SOLO un arreglo JSON: [{"buscar": "<línea EXACTA del menú>", "reempla
             blocks.pop(m.group(1), None)  # drop earlier attempt's position, if any
             blocks[m.group(1)] = history_text[start:end].strip()
         return "\n\n".join(list(blocks.values())[-weeks:])
-
-    @staticmethod
-    def _colacion_pm_base(diet_plan: dict) -> dict:
-        """Return {person: base_colacion_pm_kcal} straight from the parsed diet
-        plan, for both combined (two-person) and single-person plan formats.
-        Empty dict if the plan doesn't carry a parsed meal_structure (e.g. the
-        template plan) — callers must treat that as "can't compute, skip"."""
-        out = {}
-        if diet_plan.get("document_type") == "combined_diet_plan" and "persons" in diet_plan:
-            for person, data in diet_plan.get("persons", {}).items():
-                cal = data.get("meal_structure", {}).get("colacion_pm", {}).get("calories")
-                if cal:
-                    out[person] = cal
-        else:
-            person = diet_plan.get("person", "")
-            cal = diet_plan.get("meal_structure", {}).get("colacion_pm", {}).get("calories")
-            if person and cal:
-                out[person] = cal
-        return out
 
     @staticmethod
     def _is_parsed_diet(diet_plan: dict) -> bool:

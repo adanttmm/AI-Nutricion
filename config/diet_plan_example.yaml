@@ -209,5 +209,3 @@ cheat_meal:
 context:
   extra_person_days: "martes, miércoles y viernes"
   meal_prep_day: "domingo"
-  gym_calorie_bonus: 150
-  salsa_calorie_bonus: 100

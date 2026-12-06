@@ -8,6 +8,7 @@ import re
 class ShoppingValidatorSkill(BaseSkill):
 
     SYSTEM_PROMPT = """Auditas una lista de compras contra menú, recetas y meal prep. La tabla TOTALES SEMANALES CALCULADOS es autoritativa (no la recalcules).
+- La tabla solo suma GRAMOS. Usos de las recetas en piezas, tazas o cucharadas (ej. "Naranja (jugo) 1 pz") no están en ella: súmalos aparte y nunca los quites de la lista.
 
 CRÍTICO (→ RECHAZADO):
 - Ingrediente usado que falta en la lista.

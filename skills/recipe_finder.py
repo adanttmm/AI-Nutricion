@@ -19,7 +19,7 @@ class RecipeFinderSkill(BaseSkill):
 - Máx. 30 min activos y 8 ingredientes (sin sal, pimienta, aceite, agua); técnicas básicas (sartén, horno, olla de presión, licuadora, vaporera, sous vide).
 - Platillo 🌊: indica temperatura y tiempo de sous vide.
 - Sabor con básicos: dorar, ajo/cebolla, cítricos, chiles, hierbas, especias, salsas caseras.
-- Ingredientes de temporada en CDMX (Costco, City Market, mercado). Excluir Tajín y coco seco.
+- Frutas y verduras de "PRODUCTOS DE TEMPORADA" (guarniciones, salsas, toppings); ingredientes de Costco, City Market o mercado. Excluir Tajín y coco seco.
 - Porciones y gramajes EXACTOS del menú (los macros ya están calculados).
 - Estilo del bloque "ESTILO DE REFERENCIA": si el platillo se parece a un ejemplo, úsalo como base.
 - Platillo con 📌 (ref: …): usa la referencia recibida como plantilla y adáptala al menú.
@@ -72,7 +72,10 @@ FORMATO de cada tarjeta, sin otras secciones:
         web = recipe_scout.recipe_block(menu_content, date.fromisoformat(m.group(1))) if m else ""
         system = "\n\n".join(b for b in (self.SYSTEM_PROMPT, recipe_style.prompt_block(), refs, web) if b)
         listing = "\n\n".join(f"## {i}. {n}\n{dishes[n]}" for i, n in enumerate(names, 1))
-        notes_block = f"\n\nINDICACIONES DEL COCINERO ESTA SEMANA:\n{week_notes}" if week_notes else ""
+        notes_block = f"\n\nINDICACIONES DEL COCINERO ESTA SEMANA (mandan; usa lo que ya hay):\n{week_notes}" if week_notes else ""
+        season = recipe_scout.season_block(recipe_scout.get_or_find_season(date.fromisoformat(m.group(1)))) if m else ""
+        if season:
+            notes_block += f"\n\n{season}"
         user_message = (
             f"Escribe una tarjeta por platillo, en este orden, numerada igual ({len(names)} en total). "
             "Debajo de cada uno va su bloque del menú con porciones por persona."

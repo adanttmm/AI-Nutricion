@@ -145,6 +145,18 @@ def _find_latest_combined_plan() -> str | None:
     return str(candidates[0]) if candidates else None
 
 
+def _resolve_nota(nota: str) -> str:
+    """--nota wins; otherwise the weekly note file (nota_semana.txt), so runs like
+    `semana-completa --desde recetas` never silently lose the week's instructions."""
+    if nota:
+        return nota
+    path = Path("nota_semana.txt")
+    text = path.read_text(encoding="utf-8").strip() if path.exists() else ""
+    if text:
+        console.print(f"  [cyan]📋[/cyan] Usando nota_semana.txt: [dim]{text[:100]}{'…' if len(text) > 100 else ''}[/dim]")
+    return text
+
+
 def _find_latest_output(subdir: str, pattern: str) -> str | None:
     """Return the most recent file matching pattern in outputs/<subdir>/."""
     p = Path("outputs") / subdir
@@ -164,6 +176,7 @@ def _find_latest_output(subdir: str, pattern: str) -> str | None:
                    "Por default SÍ se usa — es lo que evita repetir los mismos platillos semana tras semana.")
 def generar_menu(plan, semana, nota, sin_historial):
     """Genera el menú de la semana a partir del plan nutricional."""
+    nota = _resolve_nota(nota)
     from skills.menu_generator import MenuGeneratorSkill
 
     week_start = date.fromisoformat(semana) if semana else None
@@ -199,7 +212,7 @@ def generar_compras(menu, recetas, prep):
         console.print(f"[dim]Usando meal prep: {prep}[/dim]")
 
     with console.status("[bold blue]Generando lista de compras...", spinner="dots"):
-        output = ShoppingListSkill().generate(menu, recetas, prep)
+        output = ShoppingListSkill().generate(menu, recetas, prep, week_notes=_resolve_nota(""))
     console.print(Panel(
         f"[green]✅ Lista de compras generada[/green]\n\n📄 [bold]{output}[/bold]",
         title="Lista de Compras", border_style="blue",
@@ -225,7 +238,7 @@ def verificar_compras(compras, menu, recetas, prep):
     console.print(f"[dim]Verificando: {compras}[/dim]")
 
     with console.status("[bold cyan]Auditando completitud, cantidades y tienda...", spinner="dots"):
-        result = ShoppingValidatorSkill().validate(compras, menu, recetas, prep)
+        result = ShoppingValidatorSkill().validate(compras, menu, recetas, prep, week_notes=_resolve_nota(""))
 
     original_header = "\n".join(
         line for line in Path(compras).read_text(encoding="utf-8").split("\n")[:3]
@@ -255,6 +268,7 @@ def verificar_compras(compras, menu, recetas, prep):
               help="Indicaciones especiales para esta semana (sobras, tiempo disponible, equipos, etc.)")
 def generar_recetas(menu, nota):
     """Genera el recetario completo con instrucciones y links de video."""
+    nota = _resolve_nota(nota)
     from skills.recipe_finder import RecipeFinderSkill
 
     menu = menu or _find_latest_output("menus", "menu_*.md")
@@ -285,6 +299,7 @@ def generar_recetas(menu, nota):
               help="Indicaciones especiales para esta semana (sobras, tiempo disponible, etc.)")
 def planear_prep(menu, recetas, nota):
     """Crea el cronograma de meal prep para el fin de semana."""
+    nota = _resolve_nota(nota)
     from skills.meal_prep_planner import MealPrepPlannerSkill
 
     menu    = menu    or _find_latest_output("menus",   "menu_*.md")
@@ -313,6 +328,7 @@ def planear_prep(menu, recetas, nota):
               help="Nota de la semana usada al generar el menú (viajes, días especiales, etc.) — evita falsos rechazos en esos días.")
 def validar_menu(plan, menu, nota):
     """Audita el menú semanal contra el plan nutricional del nutriólogo. Muestra tabla de cumplimiento."""
+    nota = _resolve_nota(nota)
     from skills.menu_validator import MenuValidatorSkill
 
     plan = plan or _find_latest_combined_plan() or "config/diet_plan_example.yaml"
@@ -524,6 +540,7 @@ def semana_completa(plan, semana, sin_sitio, nota, sin_historial, sin_refs, desd
     Si no se especifica --plan, busca automáticamente el último plan parseado en
     config/parsed_diets/. Si no hay ninguno, usa config/diet_plan_example.yaml.
     """
+    nota = _resolve_nota(nota)
     # Auto-detect plan — parse diets only when a new PDF is in Dietas/ (and only
     # when the menu is being generated; later stages don't use the plan)
     if plan is None and desde == "menu":
@@ -607,7 +624,7 @@ def verificar_prep(menu, prep, recetas):
         console.print(f"[dim]Recetas: {recetas}[/dim]")
 
     with console.status("[bold cyan]Auditando plan de meal prep...", spinner="dots"):
-        result = MealPrepValidatorSkill().validate(menu, prep, recetas)
+        result = MealPrepValidatorSkill().validate(menu, prep, recetas, week_notes=_resolve_nota(""))
 
     color = "green" if result.passed else "red"
     icon  = "✅" if result.passed else "❌"

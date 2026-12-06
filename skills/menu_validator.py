@@ -8,7 +8,7 @@ class MenuValidatorSkill(BaseSkill):
     SYSTEM_PROMPT = """Auditas un menú semanal contra las metas de kcal y macros de ATM e IOB.
 
 METAS:
-- Meta del día = base del plan + bono de actividad (ATM gym lun/mié/vie +150 kcal; ATM e IOB salsa mar/jue +100 kcal; en colación PM).
+- Meta del día = meta diaria del plan, igual todos los días (sin calorías extra por gym o salsa).
 - 3er comensal (comida mar/mié/vie, porción IOB) no afecta las metas.
 - Sábado (comida trampa) se excluye. Día especial (viaje/salida según la nota de la semana y documentado en el menú) también: su meta es solo la suma de los tiempos que el menú incluye.
 

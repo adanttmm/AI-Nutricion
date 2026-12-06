@@ -1,7 +1,7 @@
 # Generado automáticamente por `python main.py actualizar-recetas-ref`
 # desde la colección de TikTok y el tablero de Pinterest del cocinero.
 # Puedes corregir campos a mano; los ids existentes nunca se re-analizan.
-actualizado: '2026-11-26'
+actualizado: '2026-12-05'
 recetas:
 - id: pinterest-399553798164680346
   platillo: Roles de canela caseros
@@ -8854,6 +8854,166 @@ recetas:
   caption: 'tis the season for SOUP 🍜🍜🍜 make sure to follow along so you don’t miss what’s coming up 🤤 #soup #soupseason #ramen
     #comfortfood #goodsoup creado por ALFIE STEINER con la música son original de La girl qui Crochète🌻 ALFIE STEINER'
   agregado: '2026-11-26'
+- id: tiktok-7712848562995891495
+  platillo: Avena proteica cremosa con crema de Biscoff
+  cocina: Americana
+  tipo: desayuno
+  proteina: yogur griego y proteína en polvo
+  tecnica: mezclado en frío
+  ingredientes_clave:
+  - harina de avena
+  - proteína vainilla
+  - yogur griego
+  - linaza molida
+  - psyllium
+  - crema Biscoff
+  perfil: Dulce, espesa, cremosa y saciante
+  fuente: tiktok
+  url: https://www.tiktok.com/@fitfuelbyjuliana/video/7712848562995891495
+  caption: 'How many oat puns can I make in one sitting ??🧐 It will never be too much, nor will there ever be too much oat
+    consumption 😤😤 Recipe: 50g oat flour (or oats blended to flour OR regular oats 30g of vegan vanilla protein powder (important
+    for thick texture!) 100g of Greek yoghurt or skyr (I used @fage_uk ) 5g milled flax seeds 3g of psyllium husk (optional,
+    but helps thicken the oats and adds more f'
+  agregado: '2026-12-05'
+- id: tiktok-7714330797813157151
+  platillo: Atole de avena con piloncillo
+  cocina: Mexicana
+  tipo: bebida
+  proteina: vegetal
+  tecnica: hervido/infusión
+  ingredientes_clave:
+  - leche
+  - piloncillo
+  - canela
+  - avena
+  - vainilla
+  perfil: Caliente, dulce, reconfortante y especiada
+  fuente: tiktok
+  url: https://www.tiktok.com/@jose.elcook/video/7714330797813157151
+  caption: This is like a sweater for your organs … my goodness! Follow for the recipe here it is anyways my boys 2 cups milk
+    60g pilloncillo 1 cinna stick 4 cups water 50g oats 1 tsp vanilla extract/paste 1/4 tsp salt creado por Jose el Cook con
+    la música original sound de Jose el Cook Jose el Cook
+  agregado: '2026-12-05'
+- id: tiktok-7714837534467001630
+  platillo: Sopa thai de calabaza bellota con curry rojo
+  cocina: Thai
+  tipo: comida
+  proteina: vegetal
+  tecnica: asado y licuado
+  ingredientes_clave:
+  - calabaza bellota
+  - leche de coco
+  - pasta de curry rojo
+  - jengibre
+  - bok choy
+  - caldo
+  perfil: Cremosa, picante, especiada y aromática
+  fuente: tiktok
+  url: https://www.tiktok.com/@everydayisfeastday/video/7714837534467001630
+  caption: Good soup is good soup I’m looking for good soup ideas! Try this Thai Acorn squash soup 2 ea small acorn squash
+    Olive oil, salt, and pepper 1-2 cans coconut milk 1-2 cups chicken or vegetable stock 1-2 tbsp vinegar 1-2 heads baby
+    bok choy 1/2 head savoy cabbage 3-4garlic cloves 1 tbsp ginger, minced 2 tbsp oil 2-3 tbsp red curry paste 1 tsp sesame
+    oil Garnish with seeds or nuts, chilies, lime, cil
+  agregado: '2026-12-05'
+- id: tiktok-7714728110033341718
+  platillo: Espagueti a la carbonara
+  cocina: Italiana
+  tipo: comida
+  proteina: guanciale/panceta
+  tecnica: emulsión con yema
+  ingredientes_clave:
+  - spaghetti
+  - guanciale
+  - yemas
+  - pecorino
+  - pimienta negra
+  perfil: Cremosa, salada, clásica y sedosa
+  fuente: tiktok
+  url: https://www.tiktok.com/@mush.kitchen/video/7714728110033341718
+  caption: The final episode of season 1 of the weekly rotation - pasta edition. Ending with my all time favourite, carbonara.
+    See you guys for season 2 🫶 creado por matt con la música original sound de matt matt
+  agregado: '2026-12-05'
+- id: tiktok-7699159852781735190
+  platillo: Cachetes de res braseados con puré y salsa de pimienta
+  cocina: Francesa
+  tipo: comida
+  proteina: res
+  tecnica: braseado lento
+  ingredientes_clave:
+  - cachete de res
+  - vino tinto
+  - caldo de res
+  - mirepoix
+  - tomillo
+  - pimienta negra
+  perfil: Profunda, untuosa, vinosa y cremosa
+  fuente: tiktok
+  url: https://www.tiktok.com/@lochannowacki/video/7699159852781735190
+  caption: 'Beef Cheeks with creamy mash and a pepper sauce to bath in 🛀🏿 🥩 🇫🇷 P.s always pat your cheeks Ingredients: Slow
+    cooked Beef: * X2 Beef cheeks * 3 Tbsp four (coat Beef) * 1 white onion diced * 2 carrots diced * 8 small celery sticks
+    diced * 1 garlic bulb halved * 2 tbsp tomato puree * 1 whole bottle red wine * 1litre beef stock * 2 rosemary sprigs *
+    Handful of fresh thyme * Handful of fresh black p'
+  agregado: '2026-12-05'
+- id: tiktok-7701405154716765470
+  platillo: Col asada mantequillosa
+  cocina: Americana
+  tipo: colación
+  proteina: vegetal
+  tecnica: horneado
+  ingredientes_clave:
+  - col
+  - mantequilla
+  - ajo
+  - chile
+  - caldo
+  perfil: Mantequillosa, caramelizada y suave
+  fuente: tiktok
+  url: https://www.tiktok.com/@howiener/video/7701405154716765470
+  caption: 'Melting Buttery Cabbage source: @Herman at Home creado por howiener con la música original sound - howiener de
+    howiener howiener'
+  agregado: '2026-12-05'
+- id: tiktok-7703297841980132622
+  platillo: Res crujiente salteada estilo chino
+  cocina: China
+  tipo: comida
+  proteina: res
+  tecnica: fritura y salteado al wok
+  ingredientes_clave:
+  - chuck steak
+  - fécula de maíz
+  - salsa de soya
+  - salsa de ostión
+  - pimientos
+  - jengibre
+  perfil: Crujiente, salada, dulce y umami
+  fuente: tiktok
+  url: https://www.tiktok.com/@everydayisfeastday/video/7703297841980132622
+  caption: 'Better than takeout! Crispy beef 2 lbs chuck steak (flank or skirt) 1 tbsp soy sauce Black pepper 1/2 tsp garlic
+    powder 1/4 tsp baking soda 1/4-1/3 cup corn starch (enough to coat) 1 ea onion 2 bell peppers 1 bunch green onion 3-4
+    garlic cloves 1 tbsp ginger Sauce: 1 tbsp soy sauce 2 tbso oyster sauce 1 tbsp vinegar Red pepper flake 2 tsp ketchup
+    1 tsp sugar #chinesefood #takeout #easyrecipe cread'
+  agregado: '2026-12-05'
+- id: tiktok-7714833093877697800
+  platillo: Dumplings de cerdo en sartén
+  cocina: China
+  tipo: comida
+  proteina: cerdo
+  tecnica: sellado y vapor en sartén
+  ingredientes_clave:
+  - carne molida de cerdo
+  - ajo
+  - jengibre
+  - chili crunch
+  - salsa de soya
+  - masa wonton
+  perfil: Jugosos, picantes, crujientes abajo
+  fuente: tiktok
+  url: https://www.tiktok.com/@amateurprochef/video/7714833093877697800
+  caption: 'Great Food Made Easy Ep 1 One pan Dumplings! These were actually insanely good, have had them on repeat multiple
+    times a week and they are really easy to make! Recipe: Ingredients: * 500g ground pork (or chicken or beef) * 4 cloves
+    garlic, minced * 1 tbsp grated ginger * 1½ tbsp chili crunch * 4 green onions, chopped * 2 tbsp soy sauce * 1 tbsp rice
+    vinegar * 1 tbsp hoisin sauce * ½ tsp black pepp'
+  agregado: '2026-12-05'
 descartados:
 - id: pinterest-399553798164757632
   url: https://mx.pinterest.com/pin/399553798164757632/
@@ -9083,3 +9243,6 @@ descartados:
 - id: tiktok-7710299914697264397
   url: https://www.tiktok.com/@barefoodtim/video/7710299914697264397
   motivo: compilación de menú semanal
+- id: pinterest-536891047215882350
+  url: https://www.pinterest.com/pin/536891047215882350/
+  motivo: sin texto ni imagen

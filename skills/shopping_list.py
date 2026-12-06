@@ -20,6 +20,7 @@ COLUMNAS: | Ingrediente | Tipo | Necesario | Comprar | Uso | Tienda |
 - Una fila por ingrediente con todos sus usos (menú, recetas, meal prep). Nada faltante, nada inventado.
 - Tipo: "Perecedero" o "Despensa".
 - Necesario: si está en TOTALES SEMANALES CALCULADOS, exactamente ATM+IOB (+ porción IOB por comida mar/mié/vie con 3er comensal); si no, suma los usos reales (cantidad seca del meal prep cuando aplique). Sin márgenes.
+- La tabla solo suma gramos: agrega aparte los usos en piezas/tazas/cdas de las recetas (ej. "1190g + 7 pz").
 - Comprar: Despensa → presentación comercial; Perecedero → unidad mínima de venta, excedente ≤15 % salvo que la unidad lo obligue (entonces va en "Posibles sobras").
 - Uso: receta(s) corta(s) + días (Lun+Jue).
 - Tienda: "Costco" o "City Market".

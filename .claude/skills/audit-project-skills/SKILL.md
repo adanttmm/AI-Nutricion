@@ -13,7 +13,7 @@ The failure mode this audit exists to catch isn't "does this file have a bug" in
 
 1. **Read `skills/base_skill.py` first**, every time — don't rely on memory of it from a previous audit. It changes, and the whole point of the audit is to check other files against its *current* shape.
 
-2. **Read `CLAUDE.md`** for the household context that should be encoded consistently across skill prompts (2 people all meals, 3rd person Mon/Wed/Fri lunch, 1 cheat meal/week, gym +150kcal Mon/Wed/Fri, salsa +100kcal Tue/Thu, Costco vs. City Market split).
+2. **Read `CLAUDE.md`** for the household context that should be encoded consistently across skill prompts (2 people all meals, 3rd person Mon/Wed/Fri lunch, 1 cheat meal/week, same daily targets every day (no gym/salsa calorie extras), Costco vs. City Market split).
 
 3. **For each skill in `skills/`** (skip `__init__.py`, `base_skill.py`, `token_tracker.py`, `ratings_loader.py`, `site_builder.py` unless the user asks to include them — those are infrastructure, not the generator/validator family), and its validator counterpart if one exists, check the four dimensions below.
 
